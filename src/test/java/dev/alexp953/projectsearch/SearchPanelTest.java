@@ -1,5 +1,6 @@
 package dev.alexp953.projectsearch;
 
+import com.intellij.openapi.application.WriteAction;
 import com.intellij.openapi.fileEditor.FileEditorManager;
 import com.intellij.openapi.util.Disposer;
 import com.intellij.testFramework.PlatformTestUtil;
@@ -15,6 +16,9 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public final class SearchPanelTest extends BasePlatformTestCase {
     private SearchPanel panel;
@@ -25,10 +29,16 @@ public final class SearchPanelTest extends BasePlatformTestCase {
     @Override
     protected void setUp() throws Exception {
         super.setUp();
-        panel = new SearchPanel(getProject());
+        usePanel(new SearchPanel(getProject()));
+    }
+
+    private void usePanel(SearchPanel searchPanel) {
+        panel = searchPanel;
         Disposer.register(getTestRootDisposable(), panel);
         query = UIUtil.findComponentOfType(panel, JBTextField.class);
-        status = UIUtil.findComponentOfType(panel, JBLabel.class);
+        status = UIUtil.findComponentsOfType(panel, JBLabel.class).stream()
+                .filter(label -> label.getLabelFor() == null)
+                .findFirst().orElseThrow();
         results = UIUtil.findComponentOfType(panel, Tree.class);
         assertNotNull(query);
         assertNotNull(status);
@@ -54,27 +64,61 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         assertEquals("4: a.b last", firstGroup.getChildAt(1).toString());
     }
 
-    public void testNewSubmissionsReplaceResultsAndEmptySubmissionResets() {
+    public void testDelayedCompletionsCannotReplaceOrAnnounceResultsAfterNewSubmitOrClear() {
+        var completions = new ConcurrentLinkedQueue<Runnable>();
+        var announcements = new ArrayList<String>();
+        usePanel(new SearchPanel(getProject(), (completion, modality) -> completions.add(completion),
+                (owner, message) -> announcements.add(message)));
         myFixture.addFileToProject("one.txt", "first");
         myFixture.addFileToProject("two.txt", "second");
 
         submit("first");
-        awaitStatus("1 match in 1 file");
-        assertEquals("one.txt", root().getChildAt(0).toString());
-
-        submit("first");
+        Runnable oldResult = nextCompletion(completions);
         submit("second");
-        awaitStatus("1 match in 1 file");
+        nextCompletion(completions).run();
+        oldResult.run();
         assertEquals("two.txt", root().getChildAt(0).toString());
+        assertEquals(List.of("1 match in 1 file"), announcements);
 
         submit("first");
+        Runnable clearedResult = nextCompletion(completions);
         submit("");
+        clearedResult.run();
         assertEquals("Enter text to search the project.", status.getText());
         assertEquals(0, root().getChildCount());
+        assertEquals(List.of("1 match in 1 file"), announcements);
 
         submit("absent");
-        awaitStatus("No matches.");
+        nextCompletion(completions).run();
+        assertEquals("No matches.", status.getText());
         assertEquals(0, root().getChildCount());
+        assertEquals(List.of("1 match in 1 file", "No matches."), announcements);
+    }
+
+    public void testQueryKeepsItsVisibleLabelWhileTyping() {
+        query.setText("a.b");
+        var label = UIUtil.findComponentsOfType(panel, JBLabel.class).stream()
+                .filter(candidate -> candidate.getLabelFor() == query)
+                .findFirst().orElseThrow();
+        assertTrue(label.isVisible());
+        assertEquals("Search project files", label.getText());
+    }
+
+    public void testAnnouncesWhenAMatchCanNoLongerBeOpened() throws Exception {
+        var completions = new ConcurrentLinkedQueue<Runnable>();
+        var announcements = new ArrayList<String>();
+        usePanel(new SearchPanel(getProject(), (completion, modality) -> completions.add(completion),
+                (owner, message) -> announcements.add(message)));
+        var file = myFixture.addFileToProject("deleted.txt", "needle").getVirtualFile();
+        submit("needle");
+        nextCompletion(completions).run();
+        WriteAction.run(() -> file.delete(this));
+
+        activateResultWithEnter(1);
+
+        String message = "Match unavailable. Search again to refresh results.";
+        assertEquals(message, status.getText());
+        assertEquals(List.of("1 match in 1 file", message), announcements);
     }
 
     public void testCapsCommonQueriesAndMarksResultsPartial() {
@@ -107,11 +151,7 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         submit("needle");
         awaitStatus("2 matches in 1 file");
 
-        results.setSelectionRow(1);
-        var enter = KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0);
-        var actionKey = results.getInputMap().get(enter);
-        assertNotNull(actionKey);
-        results.getActionMap().get(actionKey).actionPerformed(new ActionEvent(results, ActionEvent.ACTION_PERFORMED, ""));
+        activateResultWithEnter(1);
         assertTrue(editors.isFileOpen(file));
         assertEquals(1, editors.getSelectedTextEditor().getCaretModel().getLogicalPosition().line);
         assertEquals(6, editors.getSelectedTextEditor().getCaretModel().getLogicalPosition().column);
@@ -129,10 +169,23 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         query.postActionEvent();
     }
 
+    private void activateResultWithEnter(int row) {
+        results.setSelectionRow(row);
+        var enter = KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0);
+        var actionKey = results.getInputMap().get(enter);
+        assertNotNull(actionKey);
+        results.getActionMap().get(actionKey).actionPerformed(new ActionEvent(results, ActionEvent.ACTION_PERFORMED, ""));
+    }
+
     private void awaitStatus(String expected) {
         PlatformTestUtil.waitWithEventsDispatching(
                 () -> "Expected " + expected + " but saw " + status.getText(),
                 () -> expected.equals(status.getText()), 10);
+    }
+
+    private static Runnable nextCompletion(ConcurrentLinkedQueue<Runnable> completions) {
+        PlatformTestUtil.waitWithEventsDispatching("Search did not finish", () -> !completions.isEmpty(), 10);
+        return completions.remove();
     }
 
     private DefaultMutableTreeNode root() {

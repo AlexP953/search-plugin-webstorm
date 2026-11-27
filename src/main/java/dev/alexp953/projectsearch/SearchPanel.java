@@ -14,7 +14,9 @@ import com.intellij.ui.components.JBTextField;
 import com.intellij.ui.treeStructure.Tree;
 import com.intellij.usages.UsageInfo2UsageAdapter;
 import com.intellij.util.ui.JBUI;
+import com.intellij.util.ui.accessibility.AccessibleAnnouncerUtil;
 
+import javax.accessibility.Accessible;
 import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 import javax.swing.JTree;
@@ -29,12 +31,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.function.BiConsumer;
 
 final class SearchPanel extends JPanel implements Disposable {
     private static final Logger LOG = Logger.getInstance(SearchPanel.class);
     private static final String PROMPT = "Enter text to search the project.";
 
     private final Project project;
+    private final BiConsumer<Runnable, ModalityState> dispatchCompletion;
+    private final BiConsumer<Accessible, String> announce;
     private final JBTextField query = new JBTextField();
     private final JBLabel status = new JBLabel(PROMPT);
     private final DefaultTreeModel model = new DefaultTreeModel(new DefaultMutableTreeNode());
@@ -42,12 +47,21 @@ final class SearchPanel extends JPanel implements Disposable {
     private EmptyProgressIndicator currentSearch;
 
     SearchPanel(Project project) {
+        this(project, (completion, modality) ->
+                        ApplicationManager.getApplication().invokeLater(completion, modality, project.getDisposed()),
+                (owner, message) -> AccessibleAnnouncerUtil.announce(owner, message, false));
+    }
+
+    SearchPanel(Project project, BiConsumer<Runnable, ModalityState> dispatchCompletion,
+                BiConsumer<Accessible, String> announce) {
         super(new BorderLayout(0, JBUI.scale(8)));
         this.project = project;
+        this.dispatchCompletion = dispatchCompletion;
+        this.announce = announce;
 
         setBorder(JBUI.Borders.empty(8));
-        query.getEmptyText().setText("Search project files");
-        query.getAccessibleContext().setAccessibleName("Search project files");
+        var queryLabel = new JBLabel("Search project files");
+        queryLabel.setLabelFor(query);
         query.addActionListener(event -> submit());
 
         tree.setRootVisible(false);
@@ -80,8 +94,9 @@ final class SearchPanel extends JPanel implements Disposable {
         });
 
         JPanel header = new JPanel(new BorderLayout(0, JBUI.scale(6)));
-        header.add(query, BorderLayout.NORTH);
-        header.add(status, BorderLayout.CENTER);
+        header.add(queryLabel, BorderLayout.NORTH);
+        header.add(query, BorderLayout.CENTER);
+        header.add(status, BorderLayout.SOUTH);
         add(header, BorderLayout.NORTH);
         add(new JBScrollPane(tree), BorderLayout.CENTER);
     }
@@ -98,7 +113,7 @@ final class SearchPanel extends JPanel implements Disposable {
         if (node.getUserObject() instanceof ProjectSearch.Hit hit) {
             var usage = hit.usage();
             if (!usage.isValid() || new UsageInfo2UsageAdapter(usage).openTextEditor(true) == null) {
-                status.setText("Match unavailable. Search again to refresh results.");
+                showOutcome("Match unavailable. Search again to refresh results.");
             }
         }
     }
@@ -115,30 +130,29 @@ final class SearchPanel extends JPanel implements Disposable {
         status.setText("Searching…");
         var indicator = new EmptyProgressIndicator();
         currentSearch = indicator;
-        var application = ApplicationManager.getApplication();
         var modality = ModalityState.defaultModalityState();
-        application.executeOnPooledThread(() -> {
-            DefaultMutableTreeNode root;
+        ApplicationManager.getApplication().executeOnPooledThread(() -> {
+            DefaultMutableTreeNode root = null;
             String summary;
             try {
                 var results = ProjectSearch.find(project, text, indicator);
-                root = buildTree(results, indicator);
                 summary = summarize(results);
+                root = buildTree(results, indicator);
             } catch (ProcessCanceledException canceled) {
-                application.invokeLater(() -> finish(indicator, null, "Search canceled."), modality, project.getDisposed());
-                return;
+                summary = "Search canceled.";
             } catch (RuntimeException failure) {
                 LOG.warn("Project search failed", failure);
-                application.invokeLater(() -> finish(indicator, null, "Search failed."), modality, project.getDisposed());
-                return;
+                summary = "Search failed.";
             }
 
-            application.invokeLater(() -> finish(indicator, root, summary), modality, project.getDisposed());
+            var completedRoot = root;
+            String outcome = summary;
+            dispatchCompletion.accept(() -> finish(indicator, completedRoot, outcome), modality);
         });
     }
 
     private void finish(EmptyProgressIndicator indicator, DefaultMutableTreeNode root, String message) {
-        if (currentSearch != indicator) {
+        if (currentSearch != indicator || project.isDisposed()) {
             return;
         }
         currentSearch = null;
@@ -146,7 +160,12 @@ final class SearchPanel extends JPanel implements Disposable {
             model.setRoot(root);
             tree.expandRow(0);
         }
+        showOutcome(message);
+    }
+
+    private void showOutcome(String message) {
         status.setText(message);
+        announce.accept(query, message);
     }
 
     private static DefaultMutableTreeNode buildTree(ProjectSearch.Results results, EmptyProgressIndicator indicator) {

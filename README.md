@@ -2,6 +2,8 @@
 
 Busca texto literal en el ámbito **Project** de WebStorm desde la barra lateral izquierda. El panel agrupa las coincidencias por archivo y muestra la ruta, la línea y un fragmento. La búsqueda distingue archivos con el mismo nombre por su ruta y encuentra texto sin distinguir mayúsculas de minúsculas.
 
+El panel muestra hasta 1.000 coincidencias. Si encuentra más, indica que los resultados son parciales. Usa una consulta más específica para acotar la búsqueda.
+
 ## Generar el ZIP
 
 La instalación desde disco, la búsqueda y la navegación se verificaron en **WebStorm 2025.1.3** (compilación **WS-251.26927.40**). Para compilar necesitas un **JDK 21**. Configura `JAVA_HOME` con la ruta de ese JDK.

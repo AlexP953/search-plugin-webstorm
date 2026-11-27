@@ -22,8 +22,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicInteger;
 
 final class ProjectSearch {
+    private static final int RESULT_LIMIT = 1000;
     private static final int SNIPPET_CONTEXT = 60;
 
     static Results find(Project project, String query, ProgressIndicator indicator) {
@@ -38,13 +40,22 @@ final class ProjectSearch {
         var projectDir = ReadAction.compute(() -> ProjectUtil.guessProjectDir(project));
         var fileIndex = ProjectFileIndex.getInstance(project);
         Map<VirtualFile, FileHits> files = new ConcurrentHashMap<>();
+        var matchesSeen = new AtomicInteger();
 
         FindInProjectUtil.findUsages(model, project, indicator, presentation, Set.of(), usage -> {
             indicator.checkCanceled();
+            if (matchesSeen.get() > RESULT_LIMIT) {
+                return false;
+            }
             var file = usage.getVirtualFile();
             if (file != null && fileIndex.isInContent(file) && !fileIndex.isExcluded(file)) {
                 var hit = snapshot(file, usage);
                 if (hit != null) {
+                    // The extra match confirms that results are partial without retaining it.
+                    int slot = matchesSeen.updateAndGet(count -> Math.min(count + 1, RESULT_LIMIT + 1));
+                    if (slot > RESULT_LIMIT) {
+                        return false;
+                    }
                     files.computeIfAbsent(file, key -> new FileHits(relativePath(projectDir, key))).hits.add(hit);
                 }
             }
@@ -66,7 +77,7 @@ final class ProjectSearch {
             groups.add(new FileGroup(file, collected.path, hits));
         }
         groups.sort(Comparator.comparing(FileGroup::path).thenComparing(group -> group.file().getUrl()));
-        return new Results(groups, presentation.getLargeFiles().size());
+        return new Results(groups, presentation.getLargeFiles().size(), matchesSeen.get() > RESULT_LIMIT);
     }
 
     private static String relativePath(VirtualFile projectDir, VirtualFile file) {
@@ -101,7 +112,7 @@ final class ProjectSearch {
 
     record FileGroup(VirtualFile file, String path, List<Hit> hits) {}
 
-    record Results(List<FileGroup> groups, int skippedFiles) {
+    record Results(List<FileGroup> groups, int skippedFiles, boolean truncated) {
         int matchCount() {
             return groups.stream().mapToInt(group -> group.hits.size()).sum();
         }

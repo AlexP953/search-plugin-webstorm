@@ -77,6 +77,29 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         assertEquals(0, root().getChildCount());
     }
 
+    public void testCapsCommonQueriesAndMarksResultsPartial() {
+        for (int i = 0; i < 4; i++) {
+            myFixture.addFileToProject("many-" + i + ".txt", "needle\n".repeat(500));
+        }
+
+        submit("needle");
+        awaitStatus("1000 matches shown · Results are partial.");
+
+        int visibleMatches = 0;
+        for (int file = 0; file < root().getChildCount(); file++) {
+            visibleMatches += root().getChildAt(file).getChildCount();
+        }
+        assertEquals(1000, visibleMatches);
+    }
+
+    public void testExactlyAtTheLimitIsNotPartial() {
+        myFixture.addFileToProject("exact.txt", "needle\n".repeat(1000));
+
+        submit("needle");
+        awaitStatus("1000 matches in 1 file");
+        assertEquals(1000, root().getChildAt(0).getChildCount());
+    }
+
     public void testOpensClosedFileAndMovesCaretToEachActivatedResult() {
         var file = myFixture.addFileToProject("closed.txt", "intro\nfirst needle\nblank\nneedle again\n").getVirtualFile();
         var editors = FileEditorManager.getInstance(getProject());

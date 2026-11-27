@@ -167,6 +167,9 @@ final class SearchPanel extends JPanel implements Disposable {
         int files = results.groups().size();
         String summary = matches == 0 ? "No matches."
                 : matches + (matches == 1 ? " match in " : " matches in ") + files + (files == 1 ? " file" : " files");
+        if (results.truncated()) {
+            summary = matches + " matches shown · Results are partial.";
+        }
         if (results.skippedFiles() > 0) {
             summary += " · Large files skipped: " + results.skippedFiles();
         }

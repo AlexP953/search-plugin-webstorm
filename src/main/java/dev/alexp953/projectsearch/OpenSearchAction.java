@@ -18,7 +18,6 @@ import java.util.List;
 
 public final class OpenSearchAction extends DumbAwareAction {
     private static final String ID = "ProjectSearch.Open";
-    private static final KeyboardShortcut DEFAULT_SHORTCUT = new KeyboardShortcut(KeyStroke.getKeyStroke("control shift F"), null);
 
     // The listener records the full shortcut before the dispatcher updates or promotes this action.
     private volatile Shortcut dispatchedShortcut;
@@ -28,7 +27,9 @@ public final class OpenSearchAction extends DumbAwareAction {
     }
 
     boolean isDefaultShortcutDispatch() {
-        return DEFAULT_SHORTCUT.equals(dispatchedShortcut);
+        var shortcut = dispatchedShortcut;
+        return shortcut != null && List.of(defaultsFor(KeymapManager.getInstance().getActiveKeymap())
+                .getShortcuts(ID)).contains(shortcut);
     }
 
     @Override
@@ -44,18 +45,15 @@ public final class OpenSearchAction extends DumbAwareAction {
 
     private boolean usesOverriddenShortcut(AnActionEvent event) {
         if (!ActionPlaces.KEYBOARD_SHORTCUT.equals(event.getPlace()) || !(event.getInputEvent() instanceof KeyEvent)
-                || !isDefaultShortcutDispatch()) {
+                || !(dispatchedShortcut instanceof KeyboardShortcut shortcut) || shortcut.getSecondKeyStroke() != null) {
             return false;
         }
         return event.getUpdateSession().compute(this, "project search shortcut", ActionUpdateThread.EDT, () ->
-                overridesInheritedShortcut(KeymapManager.getInstance().getActiveKeymap(), DEFAULT_SHORTCUT.getFirstKeyStroke()));
+                overridesInheritedShortcut(KeymapManager.getInstance().getActiveKeymap(), shortcut.getFirstKeyStroke()));
     }
 
     static boolean overridesInheritedShortcut(Keymap keymap, KeyStroke stroke) {
-        var defaults = keymap;
-        while (defaults.canModify() && defaults.getParent() != null) {
-            defaults = defaults.getParent();
-        }
+        var defaults = defaultsFor(keymap);
         if (defaults == keymap) {
             return false;
         }
@@ -68,6 +66,13 @@ public final class OpenSearchAction extends DumbAwareAction {
         var inherited = defaults.getConflicts(ID, shortcut);
         return keymap.getConflicts(ID, shortcut).entrySet().stream()
                 .anyMatch(binding -> !inherited.getOrDefault(binding.getKey(), List.of()).containsAll(binding.getValue()));
+    }
+
+    private static Keymap defaultsFor(Keymap keymap) {
+        while (keymap.canModify() && keymap.getParent() != null) {
+            keymap = keymap.getParent();
+        }
+        return keymap;
     }
 
     @Override

@@ -123,11 +123,32 @@ public final class SearchShortcutTest extends BasePlatformTestCase {
         }
     }
 
-    public void testMacDefaultKeepsControlForProjectSearchAndCommandForNativeFind() {
+    public void testMacDefaultRegistersCommandForProjectSearchAlongsideNativeFind() {
         var mac = KeymapManager.getInstance().getKeymap(KeymapManager.MAC_OS_X_10_5_PLUS_KEYMAP);
         assertNotNull(mac);
         var command = new KeyboardShortcut(KeyStroke.getKeyStroke("meta shift F"), null);
-        assertEquals(List.of(SHORTCUT), Arrays.asList(mac.getShortcuts("ProjectSearch.Open")));
+        assertEquals(List.of(command), Arrays.asList(mac.getShortcuts("ProjectSearch.Open")));
         assertTrue(Arrays.asList(mac.getShortcuts("FindInPath")).contains(command));
+    }
+
+    public void testCommandShortcutPromotesProjectSearchInTheMacEditor() {
+        var keymaps = KeymapManagerEx.getInstanceEx();
+        var originalMap = keymaps.getActiveKeymap();
+        var mac = keymaps.getKeymap(KeymapManager.MAC_OS_X_10_5_PLUS_KEYMAP);
+        assertNotNull(mac);
+        var actions = ActionManager.getInstance();
+        var search = actions.getAction("ProjectSearch.Open");
+        var command = new KeyboardShortcut(KeyStroke.getKeyStroke("meta shift F"), null);
+        var candidates = mac.getActionIdList(command).stream().map(actions::getAction).toList();
+        myFixture.configureByText("example.txt", "example");
+        var context = SimpleDataContext.builder().add(CommonDataKeys.EDITOR, myFixture.getEditor()).build();
+        var listener = ApplicationManager.getApplication().getMessageBus().syncPublisher(AnActionListener.TOPIC);
+        keymaps.setActiveKeymap(mac);
+        try {
+            listener.beforeShortcutTriggered(command, candidates, context);
+            assertEquals(List.of(search), new SearchShortcutPromoter().promote(candidates, context));
+        } finally {
+            keymaps.setActiveKeymap(originalMap);
+        }
     }
 }

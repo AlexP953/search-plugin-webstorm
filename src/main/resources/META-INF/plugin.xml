@@ -22,7 +22,7 @@
         <action id="ProjectSearch.Open" class="dev.alexp953.projectsearch.OpenSearchAction"
                 text="Open Project Search Sidebar">
             <keyboard-shortcut keymap="$default" first-keystroke="control shift F"/>
-            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="control shift F" replace-all="true"/>
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta shift F" replace-all="true"/>
         </action>
     </actions>
 </idea-plugin>

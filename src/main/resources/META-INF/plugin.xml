@@ -1,0 +1,14 @@
+<idea-plugin>
+    <id>dev.alexp953.projectsearch</id>
+    <name>Project Search Sidebar</name>
+    <vendor>AlexP953</vendor>
+    <description>Search project files from a tool window in the left sidebar.</description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>JavaScript</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Project Search" anchor="left" icon="AllIcons.Actions.Search"
+                    factoryClass="dev.alexp953.projectsearch.SearchToolWindowFactory"/>
+    </extensions>
+</idea-plugin>

@@ -54,6 +54,17 @@ public final class SearchShortcutTest extends BasePlatformTestCase {
         assertFalse(OpenSearchAction.overridesInheritedShortcut(custom, SHORTCUT.getFirstKeyStroke()));
     }
 
+    public void testNativeFindChordTakesPrecedenceOverTheInheritedFirstStroke() {
+        var defaults = KeymapManager.getInstance().getKeymap(KeymapManager.DEFAULT_IDEA_KEYMAP);
+        assertNotNull(defaults);
+        var custom = defaults.deriveKeymap("Native Find chord test");
+        var firstStroke = SHORTCUT.getFirstKeyStroke();
+        custom.removeShortcut("FindInPath", SHORTCUT);
+        custom.addShortcut("FindInPath", new KeyboardShortcut(firstStroke, KeyStroke.getKeyStroke("F")));
+
+        assertTrue(OpenSearchAction.overridesInheritedShortcut(custom, firstStroke));
+    }
+
     public void testAddingAnotherProjectSearchShortcutDoesNotOverrideTheConflict() {
         var defaults = KeymapManager.getInstance().getKeymap(KeymapManager.DEFAULT_IDEA_KEYMAP);
         assertNotNull(defaults);

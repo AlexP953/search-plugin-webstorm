@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.swing.KeyStroke;
 import java.awt.event.KeyEvent;
+import java.util.List;
 
 public final class OpenSearchAction extends DumbAwareAction {
     private static final String ID = "ProjectSearch.Open";
@@ -60,10 +61,13 @@ public final class OpenSearchAction extends DumbAwareAction {
         }
 
         var shortcut = new KeyboardShortcut(stroke, null);
-        var inherited = defaults.getActionIdList(shortcut);
-        var active = keymap.getActionIdList(shortcut);
-        // Only a new binding on this keystroke can displace the inherited plugin shortcut.
-        return inherited.contains(ID) && active.contains(ID) && !inherited.containsAll(active);
+        if (!List.of(defaults.getShortcuts(ID)).contains(shortcut) || !List.of(keymap.getShortcuts(ID)).contains(shortcut)) {
+            return false;
+        }
+
+        var inherited = defaults.getConflicts(ID, shortcut);
+        return keymap.getConflicts(ID, shortcut).entrySet().stream()
+                .anyMatch(binding -> !inherited.getOrDefault(binding.getKey(), List.of()).containsAll(binding.getValue()));
     }
 
     @Override

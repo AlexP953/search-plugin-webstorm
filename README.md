@@ -37,3 +37,13 @@ La búsqueda nativa de WebStorm sigue disponible en **Edit → Find → Find in 
 Para comprobar el flujo, pon `A.B` y `a.b` en líneas distintas de un archivo y `axb` en otra línea. Pon `a.b` en un archivo de otra carpeta y déjalo cerrado. Al buscar `a.b`, verás dos grupos y tres coincidencias. Abre dos resultados para comprobar que el cursor cambia de línea. Vacía el campo y pulsa **Intro** para borrar los resultados.
 
 Para probar cambios durante el desarrollo, `./gradlew runIde` abre WebStorm con un perfil de desarrollo que carga el plugin.
+
+### Prueba gráfica automatizada del atajo
+
+Con el ZIP generado, ejecuta la prueba en Linux con una sesión X11 y el JDK 25 configurado en `JAVA_HOME`.
+
+```sh
+scripts/test-shortcut-ui.sh /ruta/a/WebStorm build/distributions/webstorm-search-sidebar-0.1.0.zip
+```
+
+La prueba abre un perfil temporal de WebStorm y envía pulsaciones reales, así que deja libre la pantalla mientras se ejecuta. Si el perfil necesita una licencia, configura `WEBSTORM_TEST_LICENSE` con la ruta a un archivo de licencia válido.

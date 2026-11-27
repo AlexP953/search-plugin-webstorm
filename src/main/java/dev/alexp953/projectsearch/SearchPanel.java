@@ -105,6 +105,20 @@ final class SearchPanel extends JPanel implements Disposable {
         return query;
     }
 
+    void searchFor(String text) {
+        // Swing normally replaces line breaks with spaces in a text field.
+        var document = query.getDocument();
+        String filterNewlines = "filterNewlines";
+        Object previousFilter = document.getProperty(filterNewlines);
+        document.putProperty(filterNewlines, Boolean.FALSE);
+        try {
+            query.setText(text);
+        } finally {
+            document.putProperty(filterNewlines, previousFilter);
+        }
+        submit();
+    }
+
     private void openMatch(TreePath path) {
         if (path == null || project.isDisposed()) {
             return;

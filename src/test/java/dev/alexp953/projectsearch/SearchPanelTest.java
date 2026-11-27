@@ -64,6 +64,23 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         assertEquals("4: a.b last", firstGroup.getChildAt(1).toString());
     }
 
+    public void testShortcutSubmitsLiteralSelectionAndReplacesThePreviousQuery() {
+        myFixture.addFileToProject("first.txt", "A.B first\naxb\na.b again\nnext line\n");
+        myFixture.addFileToProject("second.txt", "a.b other\n");
+
+        panel.searchFor("a.b");
+        assertEquals("a.b", query.getText());
+        awaitStatus("3 matches in 2 files");
+        assertEquals(2, root().getChildCount());
+
+        String selection = "a.b again\nnext line";
+        panel.searchFor(selection);
+        assertEquals(selection, query.getText());
+        awaitStatus("1 match in 1 file");
+        assertEquals(1, root().getChildCount());
+        assertEquals("first.txt", root().getChildAt(0).toString());
+    }
+
     public void testDelayedCompletionsCannotReplaceOrAnnounceResultsAfterNewSubmitOrClear() {
         var completions = new ConcurrentLinkedQueue<Runnable>();
         var announcements = new ArrayList<String>();

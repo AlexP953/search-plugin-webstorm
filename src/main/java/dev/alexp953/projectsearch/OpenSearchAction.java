@@ -54,9 +54,24 @@ public final class OpenSearchAction extends DumbAwareAction {
         if (project == null) {
             return;
         }
+        var editor = event.getData(CommonDataKeys.EDITOR);
+        String selection = editor == null ? null : editor.getSelectionModel().getSelectedText();
         var window = ToolWindowManager.getInstance(project).getToolWindow(SearchToolWindowFactory.ID);
-        if (window != null) {
-            window.activate(null);
+        if (window == null) {
+            return;
         }
+        if (selection == null || selection.isEmpty()) {
+            window.activate(null);
+            return;
+        }
+        window.activate(() -> {
+            if (window.isDisposed()) {
+                return;
+            }
+            var content = window.getContentManager().getSelectedContent();
+            if (content != null && content.getComponent() instanceof SearchPanel panel) {
+                panel.searchFor(selection);
+            }
+        });
     }
 }

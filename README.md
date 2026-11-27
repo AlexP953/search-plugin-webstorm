@@ -1,49 +1,158 @@
 # Project Search Sidebar para WebStorm
 
-Busca texto literal en el ámbito **Project** de WebStorm desde la barra lateral izquierda. El panel agrupa las coincidencias por archivo y muestra la ruta, la línea y un fragmento. La búsqueda distingue archivos con el mismo nombre por su ruta y encuentra texto sin distinguir mayúsculas de minúsculas.
+Busca texto en los archivos de tu proyecto desde el panel **Project Search**, en la barra lateral izquierda de WebStorm. Los resultados se agrupan por archivo y muestran su ruta, el número de línea y un fragmento de texto. Al elegir una coincidencia, WebStorm abre el archivo en esa posición.
 
-El panel muestra hasta 1.000 coincidencias. Si encuentra más, indica que los resultados son parciales. Usa una consulta más específica para acotar la búsqueda.
+## Antes de empezar
+
+Esta versión del plugin es compatible con **WebStorm 2026.2.5.1**, compilación **WS-262.12573.63**. Comprueba que la ventana **About** muestra `Build #WS-262.12573.63`. En macOS se abre desde **WebStorm → About WebStorm**. En Windows, desde **Help → About**.
+
+Si necesitas esa versión, descarga el instalador oficial que corresponda a tu equipo:
+
+| Sistema | Procesador | Instalador |
+| --- | --- | --- |
+| macOS | Apple Silicon (serie M) | [DMG para Apple Silicon](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1-aarch64.dmg) |
+| macOS | Intel | [DMG para Intel](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1.dmg) |
+| Windows | Intel o AMD de 64 bits | [EXE para x64](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1.exe) |
+| Windows | ARM de 64 bits | [EXE para ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1-aarch64.exe) |
+
+En el Mac, consulta ** → Acerca de este Mac** para identificar el procesador, abre el DMG y arrastra WebStorm a **Aplicaciones**. En Windows, consulta **Configuración → Sistema → Acerca de → Tipo de sistema**, ejecuta el EXE y sigue el asistente. Abre WebStorm y confirma la compilación en **About**.
+
+Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 
 ## Generar el ZIP
 
-La instalación desde disco, la búsqueda y la navegación se verificaron en **WebStorm 2026.2.5.1** (compilación **WS-262.12573.63**). Para compilar necesitas un **JDK 25**. Configura `JAVA_HOME` con la ruta de ese JDK.
+1. Instala el **JDK 25** para tu equipo:
+   - En **macOS**, descarga el `.pkg` de [Temurin JDK 25](https://adoptium.net/temurin/releases/?version=25) para `aarch64` (Apple Silicon) o `x64` (Intel).
+   - En **Windows x64**, descarga el `.msi` de [Temurin JDK 25](https://adoptium.net/temurin/releases/?version=25). Abre el instalador y activa **Set JAVA_HOME variable**.
+   - En **Windows ARM64**, descarga el `.msi` para **Windows AArch64 / ARM64** de la sección **OpenJDK 25** de [Microsoft Build of OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-25).
+2. Obtén el código fuente desde la [página del repositorio](https://github.com/AlexP953/search-plugin-webstorm). En GitHub puedes elegir **Code → Download ZIP** y extraerlo. Si ya tienes Git, también puedes ejecutar `git clone https://github.com/AlexP953/search-plugin-webstorm.git`.
+3. Localiza la carpeta que contiene `build.gradle.kts`, `gradlew` y `gradlew.bat`. Los comandos de ejemplo usan la ruta de una copia clonada en **Descargas**. Si usaste **Download ZIP**, la carpeta extraída suele llamarse `search-plugin-webstorm-main`. Sustituye la ruta del ejemplo por la de tu carpeta.
 
-Desde el directorio del repositorio, ejecuta en macOS o Linux:
+El repositorio incluye el [Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html). La primera compilación necesita conexión a internet para descargar Gradle, el SDK de WebStorm y las dependencias. Puede tardar varios minutos.
+
+### macOS
+
+Abre **Terminal**. Entra en la carpeta del repositorio, configura `JAVA_HOME` para la sesión actual y comprueba la versión del compilador:
+
+```sh
+cd "$HOME/Downloads/search-plugin-webstorm"
+export JAVA_HOME="$(/usr/libexec/java_home -v 25)"
+"$JAVA_HOME/bin/javac" -version
+```
+
+Cuando veas una versión que empiece por `javac 25`, ejecuta:
 
 ```sh
 ./gradlew clean check buildPlugin verifyPluginStructure
 ```
 
-En Windows, ejecuta en PowerShell:
+Gradle compila el plugin, ejecuta las pruebas y comprueba la estructura del paquete. Cuando veas `BUILD SUCCESSFUL`, abre la carpeta de salida en Finder:
+
+```sh
+open build/distributions
+```
+
+### Windows
+
+Abre una ventana nueva de **PowerShell** tras instalar el JDK. Entra en la carpeta del repositorio:
+
+```powershell
+Set-Location "$HOME\Downloads\search-plugin-webstorm"
+$env:JAVA_HOME
+```
+
+Si `JAVA_HOME` está vacío o apunta a otra versión de Java, busca en el Explorador la carpeta donde instalaste el JDK 25. Con Temurin suele estar dentro de `C:\Program Files\Eclipse Adoptium`. Copia la ruta de la carpeta que contiene `bin\javac.exe` y sustituye el texto del ejemplo:
+
+```powershell
+$env:JAVA_HOME = 'C:\ruta\al\JDK-25'
+```
+
+Comprueba la versión del compilador:
+
+```powershell
+& "$env:JAVA_HOME\bin\javac.exe" -version
+```
+
+Cuando veas una versión que empiece por `javac 25`, ejecuta:
 
 ```powershell
 .\gradlew.bat clean check buildPlugin verifyPluginStructure
 ```
 
-El Wrapper descarga Gradle y el SDK de WebStorm la primera vez. El paquete queda en `build/distributions/webstorm-search-sidebar-0.1.0.zip`.
+Cuando veas `BUILD SUCCESSFUL`, abre la carpeta de salida en el Explorador:
 
-## Instalar y probar en local
+```powershell
+Invoke-Item .\build\distributions
+```
 
-1. Abre WebStorm 2026.2.5.1 y entra en **Settings → Plugins**.
-2. Pulsa el engranaje y elige **Install Plugin from Disk…**.
-3. Selecciona el ZIP, aplica los cambios y reinicia WebStorm si te lo pide.
-4. Abre un proyecto y pulsa **Project Search** en la barra izquierda.
-5. Escribe el texto en el campo y pulsa **Intro**. Pulsa una coincidencia o selecciónala y pulsa **Intro** para abrirla en el editor.
+En ambos sistemas, el paquete que debes instalar es **`build/distributions/webstorm-search-sidebar-0.1.0.zip`**. Conserva ese ZIP comprimido para seleccionarlo en WebStorm.
 
-Desde el editor, pulsa **⌘+Mayús+F** en macOS o **Ctrl+Mayús+F** en Windows y Linux para buscar de inmediato el texto seleccionado en **Project Search**. Sin selección, el atajo abre el panel y deja el campo listo para escribir. Pulsa **Intro** para buscar lo que escribas.
+## Instalar el plugin
 
-La búsqueda nativa de WebStorm sigue disponible en **Edit → Find → Find in Files**.
+1. Abre WebStorm. En **macOS**, entra en **WebStorm → Settings…**. En **Windows**, entra en **File → Settings…**.
+2. Selecciona **Plugins** y pulsa el engranaje de esa pantalla.
+3. Elige **Install Plugin from Disk…** y selecciona `webstorm-search-sidebar-0.1.0.zip`. Si generaste el paquete, búscalo en la carpeta `build/distributions` del repositorio.
+4. Confirma con **OK**, aplica los cambios y reinicia WebStorm si te lo pide.
+5. Comprueba que **Project Search Sidebar** aparece habilitado en **Settings → Plugins → Installed**.
 
-Para comprobar el flujo, pon `A.B` y `a.b` en líneas distintas de un archivo y `axb` en otra línea. Pon `a.b` en un archivo de otra carpeta y déjalo cerrado. Al buscar `a.b`, verás dos grupos y tres coincidencias. Abre dos resultados para comprobar que el cursor cambia de línea. Vacía el campo y pulsa **Intro** para borrar los resultados.
+[Instrucciones de JetBrains para instalar plugins desde disco](https://www.jetbrains.com/help/webstorm/managing-plugins.html#install_plugin_from_disk).
 
-Para probar cambios durante el desarrollo, `./gradlew runIde` abre WebStorm con un perfil de desarrollo que carga el plugin.
+## Primera búsqueda
 
-### Prueba gráfica automatizada del atajo
+1. Abre un proyecto con **File → Open…** y selecciona la carpeta que contiene sus archivos.
+2. Pulsa **Project Search** en la barra izquierda. También puedes abrirlo desde **View → Tool Windows → Project Search**.
+3. Escribe el texto que quieres encontrar en **Search project files** y pulsa **Intro**.
+4. Despliega un grupo de resultados para ver las coincidencias de ese archivo. Haz clic en una coincidencia, o selecciónala y pulsa **Intro**, para saltar a su posición en el editor.
+5. Para limpiar los resultados, vacía el campo de búsqueda y pulsa **Intro**.
 
-Con el ZIP generado, ejecuta la prueba en Linux con una sesión X11 y el JDK 25 configurado en `JAVA_HOME`.
+La búsqueda abarca el contenido del proyecto, incluidos archivos cerrados. Interpreta los caracteres de forma literal y pasa por alto las diferencias entre mayúsculas y minúsculas. Omite las carpetas excluidas del proyecto. El mensaje **Partial results** indica que hay más de 1.000 coincidencias. Añade texto a la consulta para acotarla.
+
+### Buscar desde el editor
+
+| Sistema | Atajo predeterminado |
+| --- | --- |
+| macOS | **⌘ + Mayús + F** |
+| Windows | **Ctrl + Mayús + F** |
+| Linux | **Ctrl + Mayús + F** |
+
+Selecciona texto en el editor y pulsa el atajo para buscarlo de inmediato en el panel. Con el cursor en el editor y sin selección, el atajo abre el panel y deja el foco en el campo de búsqueda. Escribe una consulta y pulsa **Intro** para buscarla.
+
+Si quieres abrir la búsqueda nativa de WebStorm, usa **Edit → Find → Find in Files**.
+
+### Probar con un ejemplo
+
+1. Abre una carpeta vacía como proyecto y crea `uno/ejemplo.txt` con estas tres líneas:
+
+   ```text
+   A.B primera
+   axb
+   a.b tercera
+   ```
+
+2. Crea `dos/ejemplo.txt` con una línea que diga `a.b otro archivo`. Guarda ambos archivos y cierra `dos/ejemplo.txt` en el editor.
+3. Busca `a.b` en **Project Search**. Verás tres coincidencias repartidas entre dos rutas. La línea con `axb` queda fuera de los resultados.
+4. Abre la tercera línea de `uno/ejemplo.txt` y luego el resultado de `dos/ejemplo.txt`. Comprueba que el editor salta a la línea indicada en cada archivo.
+
+## Solución de problemas
+
+| Qué ves | Qué comprobar |
+| --- | --- |
+| Gradle indica que `JAVA_HOME` no está configurado o que la ruta es incorrecta. | Configura la ruta de la carpeta del JDK 25 y comprueba `javac -version` con el comando de tu sistema. |
+| La terminal no encuentra `gradlew` o `gradlew.bat`. | Abre la carpeta extraída o clonada que contiene `build.gradle.kts`. En macOS, si ves `Permission denied`, ejecuta `chmod +x gradlew` y repite la compilación. |
+| No encuentras el ZIP. | Confirma que Gradle termina con `BUILD SUCCESSFUL` y revisa `build/distributions` dentro del repositorio. Si falla una descarga, comprueba la conexión y repite el comando. |
+| WebStorm indica que el plugin es incompatible. | Comprueba la compilación en **About** y abre **WS-262.12573.63**. Asegúrate de seleccionar el ZIP del plugin generado por Gradle. |
+| **Project Search** no aparece. | Abre un proyecto, comprueba que el plugin está habilitado y busca el panel en **View → Tool Windows**. |
+| El atajo abre otra acción. | Pulsa primero dentro del editor. En **Settings → Keymap**, busca **Open Project Search Sidebar** y revisa si el mapa activo usa otra combinación o hay una reasignación. |
+| Esperabas ver una coincidencia. | Comprueba que el archivo pertenece al proyecto y que su carpeta no está excluida. El mensaje **Large files skipped** indica que la búsqueda omitió archivos grandes. Si el archivo cambió tras la búsqueda, vuelve a buscar para actualizar los resultados. |
+
+## Pruebas para desarrollo
+
+Para probar cambios en un perfil de desarrollo de WebStorm, ejecuta `./gradlew runIde` en macOS o `.\gradlew.bat runIde` en PowerShell.
+
+La prueba gráfica automatizada del atajo usa Linux con X11. Con el ZIP generado y el JDK 25 configurado en `JAVA_HOME`, ejecuta:
 
 ```sh
 scripts/test-shortcut-ui.sh /ruta/a/WebStorm build/distributions/webstorm-search-sidebar-0.1.0.zip
 ```
 
-La prueba abre un perfil temporal de WebStorm y envía pulsaciones reales, así que deja libre la pantalla mientras se ejecuta. Si el perfil necesita una licencia, configura `WEBSTORM_TEST_LICENSE` con la ruta a un archivo de licencia válido.
+La prueba abre un perfil temporal de WebStorm y envía pulsaciones reales. Deja libre la pantalla mientras se ejecuta. Si el perfil necesita una licencia, configura `WEBSTORM_TEST_LICENSE` con la ruta a un archivo de licencia válido.

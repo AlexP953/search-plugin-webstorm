@@ -8,6 +8,8 @@ import com.intellij.ui.content.ContentFactory;
 import org.jetbrains.annotations.NotNull;
 
 public final class SearchToolWindowFactory implements ToolWindowFactory {
+    static final String ID = "Project Search";
+
     @Override
     public void createToolWindowContent(@NotNull Project project, @NotNull ToolWindow toolWindow) {
         var panel = new SearchPanel(project);

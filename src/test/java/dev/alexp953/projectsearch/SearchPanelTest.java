@@ -127,7 +127,7 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         }
 
         submit("needle");
-        awaitStatus("1000 matches shown · Results are partial.");
+        awaitStatus("Partial results · 1000 matches shown.");
 
         int visibleMatches = 0;
         for (int file = 0; file < root().getChildCount(); file++) {

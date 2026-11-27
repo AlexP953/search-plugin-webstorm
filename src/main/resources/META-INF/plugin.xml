@@ -13,6 +13,11 @@
                     factoryClass="dev.alexp953.projectsearch.SearchToolWindowFactory"/>
     </extensions>
 
+    <applicationListeners>
+        <listener class="dev.alexp953.projectsearch.SearchShortcutListener"
+                  topic="com.intellij.openapi.actionSystem.ex.AnActionListener"/>
+    </applicationListeners>
+
     <actions>
         <action id="ProjectSearch.Open" class="dev.alexp953.projectsearch.OpenSearchAction"
                 text="Open Project Search Sidebar">

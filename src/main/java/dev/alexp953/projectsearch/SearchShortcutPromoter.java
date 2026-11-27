@@ -6,7 +6,6 @@ import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.CommonDataKeys;
 import com.intellij.openapi.actionSystem.DataContext;
 import com.intellij.openapi.actionSystem.IdeActions;
-import com.intellij.openapi.keymap.KeymapManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -33,18 +32,10 @@ public final class SearchShortcutPromoter implements ActionPromoter {
                 }
             }
         }
-        if (search != null && nativeFind && isDefaultKeymap()
+        if (search != null && nativeFind && search.isDefaultShortcutDispatch()
                 && CommonDataKeys.EDITOR.getData(context) != null) {
             return List.of(search);
         }
         return List.of();
-    }
-
-    private static boolean isDefaultKeymap() {
-        return switch (KeymapManager.getInstance().getActiveKeymap().getName()) {
-            case KeymapManager.DEFAULT_IDEA_KEYMAP, KeymapManager.X_WINDOW_KEYMAP, KeymapManager.GNOME_KEYMAP,
-                 KeymapManager.KDE_KEYMAP, KeymapManager.MAC_OS_X_10_5_PLUS_KEYMAP -> true;
-            default -> false;
-        };
     }
 }

@@ -5,6 +5,7 @@ import com.intellij.openapi.actionSystem.ActionUpdateThread;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.actionSystem.CommonDataKeys;
 import com.intellij.openapi.actionSystem.KeyboardShortcut;
+import com.intellij.openapi.actionSystem.Shortcut;
 import com.intellij.openapi.keymap.Keymap;
 import com.intellij.openapi.keymap.KeymapManager;
 import com.intellij.openapi.project.DumbAwareAction;
@@ -16,6 +17,18 @@ import java.awt.event.KeyEvent;
 
 public final class OpenSearchAction extends DumbAwareAction {
     private static final String ID = "ProjectSearch.Open";
+    private static final KeyboardShortcut DEFAULT_SHORTCUT = new KeyboardShortcut(KeyStroke.getKeyStroke("control shift F"), null);
+
+    // The listener records the full shortcut before the dispatcher updates or promotes this action.
+    private volatile Shortcut dispatchedShortcut;
+
+    void shortcutTriggered(Shortcut shortcut) {
+        dispatchedShortcut = shortcut;
+    }
+
+    boolean isDefaultShortcutDispatch() {
+        return DEFAULT_SHORTCUT.equals(dispatchedShortcut);
+    }
 
     @Override
     public @NotNull ActionUpdateThread getActionUpdateThread() {
@@ -28,9 +41,13 @@ public final class OpenSearchAction extends DumbAwareAction {
                 && !usesOverriddenShortcut(event));
     }
 
-    private static boolean usesOverriddenShortcut(AnActionEvent event) {
-        return ActionPlaces.KEYBOARD_SHORTCUT.equals(event.getPlace()) && event.getInputEvent() instanceof KeyEvent key
-                && overridesInheritedShortcut(KeymapManager.getInstance().getActiveKeymap(), KeyStroke.getKeyStrokeForEvent(key));
+    private boolean usesOverriddenShortcut(AnActionEvent event) {
+        if (!ActionPlaces.KEYBOARD_SHORTCUT.equals(event.getPlace()) || !(event.getInputEvent() instanceof KeyEvent)
+                || !isDefaultShortcutDispatch()) {
+            return false;
+        }
+        return event.getUpdateSession().compute(this, "project search shortcut", ActionUpdateThread.EDT, () ->
+                overridesInheritedShortcut(KeymapManager.getInstance().getActiveKeymap(), DEFAULT_SHORTCUT.getFirstKeyStroke()));
     }
 
     static boolean overridesInheritedShortcut(Keymap keymap, KeyStroke stroke) {

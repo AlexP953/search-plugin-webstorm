@@ -4,6 +4,7 @@ import com.intellij.openapi.actionSystem.ActionPlaces;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.actionSystem.CommonDataKeys;
+import com.intellij.openapi.actionSystem.KeyboardShortcut;
 import com.intellij.openapi.keymap.Keymap;
 import com.intellij.openapi.keymap.KeymapManager;
 import com.intellij.openapi.project.DumbAwareAction;
@@ -12,7 +13,6 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.swing.KeyStroke;
 import java.awt.event.KeyEvent;
-import java.util.Arrays;
 
 public final class OpenSearchAction extends DumbAwareAction {
     private static final String ID = "ProjectSearch.Open";
@@ -34,18 +34,19 @@ public final class OpenSearchAction extends DumbAwareAction {
     }
 
     static boolean overridesInheritedShortcut(Keymap keymap, KeyStroke stroke) {
-        // A user binding for this action takes precedence over the inherited default.
-        while (keymap.canModify()) {
-            var parent = keymap.getParent();
-            if (parent == null || !Arrays.equals(keymap.getShortcuts(ID), parent.getShortcuts(ID))) {
-                return false;
-            }
-            if (!Arrays.equals(keymap.getActionIds(stroke), parent.getActionIds(stroke))) {
-                return true;
-            }
-            keymap = parent;
+        var defaults = keymap;
+        while (defaults.canModify() && defaults.getParent() != null) {
+            defaults = defaults.getParent();
         }
-        return false;
+        if (defaults == keymap) {
+            return false;
+        }
+
+        var shortcut = new KeyboardShortcut(stroke, null);
+        var inherited = defaults.getActionIdList(shortcut);
+        var active = keymap.getActionIdList(shortcut);
+        // Only a new binding on this keystroke can displace the inherited plugin shortcut.
+        return inherited.contains(ID) && active.contains(ID) && !inherited.containsAll(active);
     }
 
     @Override

@@ -30,9 +30,27 @@ public final class SearchShortcutTest extends BasePlatformTestCase {
 
         custom.addShortcut("Find", SHORTCUT);
         assertTrue(OpenSearchAction.overridesInheritedShortcut(custom, SHORTCUT.getFirstKeyStroke()));
+    }
 
-        custom.addShortcut("ProjectSearch.Open", new KeyboardShortcut(KeyStroke.getKeyStroke("alt F"), null));
+    public void testRemovingNativeFindKeepsTheInheritedProjectSearchShortcut() {
+        var defaults = KeymapManager.getInstance().getKeymap(KeymapManager.DEFAULT_IDEA_KEYMAP);
+        assertNotNull(defaults);
+        var custom = defaults.deriveKeymap("Project Search test");
+        custom.removeShortcut("FindInPath", SHORTCUT);
+
         assertFalse(OpenSearchAction.overridesInheritedShortcut(custom, SHORTCUT.getFirstKeyStroke()));
+    }
+
+    public void testAddingAnotherProjectSearchShortcutDoesNotOverrideTheConflict() {
+        var defaults = KeymapManager.getInstance().getKeymap(KeymapManager.DEFAULT_IDEA_KEYMAP);
+        assertNotNull(defaults);
+        var custom = defaults.deriveKeymap("Project Search test");
+        var alternative = new KeyboardShortcut(KeyStroke.getKeyStroke("alt F"), null);
+        custom.addShortcut("Find", SHORTCUT);
+        custom.addShortcut("ProjectSearch.Open", alternative);
+
+        assertTrue(OpenSearchAction.overridesInheritedShortcut(custom, SHORTCUT.getFirstKeyStroke()));
+        assertFalse(OpenSearchAction.overridesInheritedShortcut(custom, alternative.getFirstKeyStroke()));
     }
 
     public void testMacDefaultKeepsControlForProjectSearchAndCommandForNativeFind() {

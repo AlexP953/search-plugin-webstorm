@@ -1,3 +1,5 @@
+import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+
 plugins {
     java
     id("org.jetbrains.intellij.platform") version "2.7.2"
@@ -18,9 +20,11 @@ repositories {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     intellijPlatform {
         webstorm("2025.1.3")
         bundledPlugin("JavaScript")
+        testFramework(TestFrameworkType.Platform, "251.26927.53")
     }
 }
 

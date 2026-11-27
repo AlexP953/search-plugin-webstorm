@@ -12,14 +12,23 @@ import com.intellij.ui.components.JBLabel;
 import com.intellij.ui.components.JBScrollPane;
 import com.intellij.ui.components.JBTextField;
 import com.intellij.ui.treeStructure.Tree;
+import com.intellij.usages.UsageInfo2UsageAdapter;
 import com.intellij.util.ui.JBUI;
 
+import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 import javax.swing.JTree;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
 import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 final class SearchPanel extends JPanel implements Disposable {
     private static final Logger LOG = Logger.getInstance(SearchPanel.class);
@@ -54,6 +63,21 @@ final class SearchPanel extends JPanel implements Disposable {
                 append(value.toString());
             }
         });
+        tree.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "openMatch");
+        tree.getActionMap().put("openMatch", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                openMatch(tree.getSelectionPath());
+            }
+        });
+        tree.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                if (event.getClickCount() == 1 && SwingUtilities.isLeftMouseButton(event)) {
+                    openMatch(tree.getPathForLocation(event.getX(), event.getY()));
+                }
+            }
+        });
 
         JPanel header = new JPanel(new BorderLayout(0, JBUI.scale(6)));
         header.add(query, BorderLayout.NORTH);
@@ -64,6 +88,19 @@ final class SearchPanel extends JPanel implements Disposable {
 
     JBTextField queryField() {
         return query;
+    }
+
+    private void openMatch(TreePath path) {
+        if (path == null || project.isDisposed()) {
+            return;
+        }
+        var node = (DefaultMutableTreeNode) path.getLastPathComponent();
+        if (node.getUserObject() instanceof ProjectSearch.Hit hit) {
+            var usage = hit.usage();
+            if (!usage.isValid() || new UsageInfo2UsageAdapter(usage).openTextEditor(true) == null) {
+                status.setText("Match unavailable. Search again to refresh results.");
+            }
+        }
     }
 
     private void submit() {

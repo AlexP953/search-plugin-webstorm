@@ -10,7 +10,11 @@ import com.intellij.ui.components.JBTextField;
 import com.intellij.ui.treeStructure.Tree;
 import com.intellij.util.ui.UIUtil;
 
+import javax.swing.KeyStroke;
 import javax.swing.tree.DefaultMutableTreeNode;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 
 public final class SearchPanelTest extends BasePlatformTestCase {
     private SearchPanel panel;
@@ -71,6 +75,30 @@ public final class SearchPanelTest extends BasePlatformTestCase {
         submit("absent");
         awaitStatus("No matches.");
         assertEquals(0, root().getChildCount());
+    }
+
+    public void testOpensClosedFileAndMovesCaretToEachActivatedResult() {
+        var file = myFixture.addFileToProject("closed.txt", "intro\nfirst needle\nblank\nneedle again\n").getVirtualFile();
+        var editors = FileEditorManager.getInstance(getProject());
+        assertFalse(editors.isFileOpen(file));
+        submit("needle");
+        awaitStatus("2 matches in 1 file");
+
+        results.setSelectionRow(1);
+        var enter = KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0);
+        var actionKey = results.getInputMap().get(enter);
+        assertNotNull(actionKey);
+        results.getActionMap().get(actionKey).actionPerformed(new ActionEvent(results, ActionEvent.ACTION_PERFORMED, ""));
+        assertTrue(editors.isFileOpen(file));
+        assertEquals(1, editors.getSelectedTextEditor().getCaretModel().getLogicalPosition().line);
+        assertEquals(6, editors.getSelectedTextEditor().getCaretModel().getLogicalPosition().column);
+
+        var secondHit = results.getRowBounds(2);
+        assertNotNull(secondHit);
+        results.dispatchEvent(new MouseEvent(results, MouseEvent.MOUSE_CLICKED, 0, 0,
+                secondHit.x + 1, secondHit.y + 1, 1, false, MouseEvent.BUTTON1));
+        assertEquals(3, editors.getSelectedTextEditor().getCaretModel().getLogicalPosition().line);
+        assertEquals(0, editors.getSelectedTextEditor().getCaretModel().getLogicalPosition().column);
     }
 
     private void submit(String text) {

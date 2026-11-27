@@ -6,7 +6,7 @@ El panel muestra hasta 1.000 coincidencias. Si encuentra más, indica que los re
 
 ## Generar el ZIP
 
-La instalación desde disco, la búsqueda y la navegación se verificaron en **WebStorm 2025.1.3** (compilación **WS-251.26927.40**). Para compilar necesitas un **JDK 21**. Configura `JAVA_HOME` con la ruta de ese JDK.
+La instalación desde disco, la búsqueda y la navegación se verificaron en **WebStorm 2026.2.5.1** (compilación **WS-262.12573.63**). Para compilar necesitas un **JDK 25**. Configura `JAVA_HOME` con la ruta de ese JDK.
 
 Desde el directorio del repositorio, ejecuta en macOS o Linux:
 
@@ -24,7 +24,7 @@ El Wrapper descarga Gradle y el SDK de WebStorm la primera vez. El paquete queda
 
 ## Instalar y probar en local
 
-1. Abre WebStorm 2025.1.3 y entra en **Settings → Plugins**.
+1. Abre WebStorm 2026.2.5.1 y entra en **Settings → Plugins**.
 2. Pulsa el engranaje y elige **Install Plugin from Disk…**.
 3. Selecciona el ZIP, aplica los cambios y reinicia WebStorm si te lo pide.
 4. Abre un proyecto y pulsa **Project Search** en la barra izquierda.

@@ -2,14 +2,14 @@ import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
     java
-    id("org.jetbrains.intellij.platform") version "2.7.2"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 group = "dev.alexp953"
 version = "0.1.0"
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 repositories {
@@ -22,9 +22,9 @@ repositories {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     intellijPlatform {
-        webstorm("2025.1.3")
+        webstorm("2026.2.5.1")
         bundledPlugin("JavaScript")
-        testFramework(TestFrameworkType.Platform, "251.26927.53")
+        testFramework(TestFrameworkType.Platform, "262.12573.58")
     }
 }
 
@@ -33,8 +33,8 @@ intellijPlatform {
 
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "251"
-            untilBuild = "251.*"
+            sinceBuild = "262.12573.63"
+            untilBuild = "262.12573.63"
         }
     }
 }

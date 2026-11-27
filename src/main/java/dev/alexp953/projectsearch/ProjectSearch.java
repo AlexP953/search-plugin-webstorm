@@ -37,7 +37,7 @@ final class ProjectSearch {
         model.setCaseSensitive(false);
         model.setRegularExpressions(false);
         var presentation = new FindUsagesProcessPresentation(new UsageViewPresentation());
-        var projectDir = ReadAction.compute(() -> ProjectUtil.guessProjectDir(project));
+        var projectDir = ReadAction.nonBlocking(() -> ProjectUtil.guessProjectDir(project)).executeSynchronously();
         var fileIndex = ProjectFileIndex.getInstance(project);
         Map<VirtualFile, FileHits> files = new ConcurrentHashMap<>();
         var matchesSeen = new AtomicInteger();

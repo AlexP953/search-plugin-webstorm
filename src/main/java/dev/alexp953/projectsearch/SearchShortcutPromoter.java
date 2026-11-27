@@ -32,8 +32,8 @@ public final class SearchShortcutPromoter implements ActionPromoter {
                 }
             }
         }
-        if (search != null && nativeFind && search.isDefaultShortcutDispatch()
-                && CommonDataKeys.EDITOR.getData(context) != null) {
+        if (search != null && nativeFind && CommonDataKeys.EDITOR.getData(context) != null
+                && search.isDefaultShortcutDispatch()) {
             return List.of(search);
         }
         return List.of();

@@ -30,7 +30,7 @@ El Wrapper descarga Gradle y el SDK de WebStorm la primera vez. El paquete queda
 4. Abre un proyecto y pulsa **Project Search** en la barra izquierda.
 5. Escribe el texto en el campo y pulsa **Intro**. Pulsa una coincidencia o selecciónala y pulsa **Intro** para abrirla en el editor.
 
-Desde el editor, pulsa **Ctrl+Mayús+F** para buscar de inmediato el texto seleccionado en **Project Search**. Sin selección, el atajo abre el panel y deja el campo listo para escribir. Pulsa **Intro** para buscar lo que escribas.
+Desde el editor, pulsa **⌘+Mayús+F** en macOS o **Ctrl+Mayús+F** en Windows y Linux para buscar de inmediato el texto seleccionado en **Project Search**. Sin selección, el atajo abre el panel y deja el campo listo para escribir. Pulsa **Intro** para buscar lo que escribas.
 
 La búsqueda nativa de WebStorm sigue disponible en **Edit → Find → Find in Files**.
 

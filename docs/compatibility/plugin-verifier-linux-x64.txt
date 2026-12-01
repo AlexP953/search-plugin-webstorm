@@ -1,0 +1,23 @@
+Plugin Verifier 1.411
+WebStorm Linux x64
+webstorm-search-sidebar-0.1.0.zip
+SHA-256 c4339562632f4f5d0565eccc2006f13314149005e6e97d7e4be9f38b4f144750
+
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.22158.274: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.23567.141: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.24374.125: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.25134.101: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.26222.58: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.27258.45: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.27258.138: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-261.27258.174: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.8665.259: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.8665.341: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.9437.145: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.10315.144: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.10968.77: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.11879.105: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.12573.27: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-262.12573.63: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-263.7307.202: Compatible
+Plugin dev.alexp953.projectsearch:0.1.0 against WS-263.7307.348: Compatible

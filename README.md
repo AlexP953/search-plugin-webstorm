@@ -25,7 +25,23 @@ En macOS, consulta ** → Acerca de este Mac** para identificar el procesador
 
 El mismo ZIP también superó la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en **WebStorm 2026.2.5.1 (WS-262.12573.63)**. La prueba usó Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.4.1 incluido. Plugin Verifier 1.411 devolvió `Compatible`. [Menú de instalación](docs/compatibility/ws-262-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-262-linux-x64-enabled.png) · [Salto a línea](docs/compatibility/ws-262-linux-x64-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ws-262-linux-x64-shortcut.png).
 
+En **WebStorm 2026.3 (WS-263.7307.202)**, el mismo ZIP obtuvo `Compatible` con Plugin Verifier 1.411. También superó la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.4.1 incluido. [Menú de instalación](docs/compatibility/ws-263-202-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-263-202-linux-x64-enabled.png) · [Salto a línea](docs/compatibility/ws-263-202-linux-x64-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ws-263-202-linux-x64-shortcut.png).
+
 La compilación **WS-262.7307.346** sigue dentro del rango del ZIP. Su prueba funcional está pendiente porque no se encontró esa distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
+
+### Otras versiones estables pendientes
+
+Las siguientes compilaciones están dentro del rango que admite el ZIP. Se comprobó el Java incluido en sus ZIP oficiales de Windows x64. La validación con Plugin Verifier y la instalación y uso del plugin quedan pendientes. [Catálogo de versiones de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS&type=release).
+
+| WebStorm | Compilación | Java incluido en Windows x64 |
+| --- | --- | --- |
+| 2026.2.5 | WS-262.12573.27 | 25.0.4.1 |
+| 2026.2.4 | WS-262.11879.105 | 25.0.4.1 |
+| 2026.2.3 | WS-262.10968.77 | 25.0.4 |
+| 2026.2.2 | WS-262.10315.144 | 25.0.4 |
+| 2026.2.1 | WS-262.9437.145 | 25.0.3 |
+| 2026.2.0.1 | WS-262.8665.341 | 25.0.3 |
+| 2026.2 | WS-262.8665.259 | 25.0.3 |
 
 Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 
@@ -177,9 +193,9 @@ Si quieres abrir la búsqueda nativa de WebStorm, usa **Edit → Find → Find i
 
 ### Ejecutar las pruebas
 
-Para probar cambios en un perfil de desarrollo de WebStorm, ejecuta `./gradlew runIde` en macOS o `.\gradlew.bat runIde` en PowerShell.
+Para probar cambios en un perfil de desarrollo de WebStorm, ejecuta `./gradlew runIde` en macOS o Linux, o `.\gradlew.bat runIde` en PowerShell.
 
-La prueba gráfica automatizada del atajo usa Linux con X11. Con el ZIP generado y el JDK 25 configurado en `JAVA_HOME`, ejecuta:
+La prueba gráfica automatizada del atajo usa WebStorm 2026.2.5.1 (WS-262.12573.63) en Linux con X11. Con el ZIP generado y el JDK 25 configurado en `JAVA_HOME`, ejecuta:
 
 ```sh
 scripts/test-shortcut-ui.sh /ruta/a/WebStorm build/distributions/webstorm-search-sidebar-0.1.0.zip

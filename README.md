@@ -4,13 +4,13 @@ Busca texto en los archivos de tu proyecto desde el panel **Project Search**, en
 
 ## Antes de empezar
 
-El ZIP admite compilaciones de WebStorm desde **WS-262.7307.346** hasta **WS-263.7307.348** (WebStorm 2026.3.0.1), ambas incluidas. Consulta el número de compilación en **WebStorm → About WebStorm** en macOS o en **Help → About** en Windows y Linux.
+El ZIP admite compilaciones de WebStorm desde **WS-261.22158.274** (WebStorm 2026.1) hasta **WS-263.7307.348** (WebStorm 2026.3.0.1), ambas incluidas. Consulta el número de compilación en **WebStorm → About WebStorm** en macOS o en **Help → About** en Windows y Linux.
 
 ### Compatibilidad comprobada
 
 La tabla corresponde a **WebStorm 2026.3.0.1 (WS-263.7307.348)** y al ZIP `webstorm-search-sidebar-0.1.0.zip` evaluado el 1 de diciembre de 2026.
 
-SHA-256 del ZIP evaluado: `8f0b9c5289edbc89f6118945c6706b3b30af3a45dce55c525ab79ef3dd16d5e6`.
+SHA-256 del ZIP evaluado: `c4339562632f4f5d0565eccc2006f13314149005e6e97d7e4be9f38b4f144750`.
 
 | Sistema | Arquitectura | Instalador oficial | Resultado |
 | --- | --- | --- | --- |
@@ -30,6 +30,15 @@ En **WebStorm 2026.3 (WS-263.7307.202)**, el mismo ZIP obtuvo `Compatible` con P
 **WebStorm 2026.2 (WS-262.8665.259)** es la compilación estable más cercana disponible al límite inferior original. En Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.3 incluido, el ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo. [ZIP seleccionado](docs/compatibility/ref262-zip.png) · [Plugin habilitado](docs/compatibility/ref262-enabled.png) · [Salto a línea](docs/compatibility/ref262-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ref262-shortcut.png).
 
 La compilación **WS-262.7307.346** sigue dentro del rango del ZIP. Su verificación binaria y funcional queda pendiente porque no se encontró esa distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
+
+En la rama 261, el ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en Ubuntu 26.04.1 LTS x64 con X11 en estas compilaciones:
+
+| WebStorm | Compilación | Java incluido | Pruebas |
+| --- | --- | --- | --- |
+| 2026.1 | WS-261.22158.274 | 25.0.2 | [ZIP seleccionado](docs/compatibility/first261-zip.png) · [Plugin habilitado](docs/compatibility/first261-enabled.png) · [Salto a línea](docs/compatibility/first261-navigation.png) · [Búsqueda desde la selección](docs/compatibility/first261-shortcut.png) |
+| 2026.1.5.2 | WS-261.27258.174 | 25.0.4.1 | [ZIP seleccionado](docs/compatibility/latest261-zip.png) · [Plugin habilitado](docs/compatibility/latest261-enabled.png) · [Salto a línea](docs/compatibility/latest261-navigation.png) · [Búsqueda desde la selección](docs/compatibility/latest261-shortcut.png) |
+
+Las seis compilaciones estables intermedias de la rama 261 también pasaron Plugin Verifier en Linux x64. Sus distribuciones incluyen Java 25. La instalación y el uso en esas seis compilaciones quedan pendientes.
 
 ### Otras versiones estables pendientes
 
@@ -178,7 +187,7 @@ Si quieres abrir la búsqueda nativa de WebStorm, usa **Edit → Find → Find i
 | Gradle indica que `JAVA_HOME` no está configurado o que la ruta es incorrecta. | Configura la ruta de la carpeta del JDK 25 y comprueba `javac -version` con el comando de tu sistema. |
 | La terminal no encuentra `gradlew` o `gradlew.bat`. | Abre la carpeta extraída o clonada que contiene `build.gradle.kts`. En macOS, si ves `Permission denied`, ejecuta `chmod +x gradlew` y repite la compilación. |
 | No encuentras el ZIP. | Confirma que Gradle termina con `BUILD SUCCESSFUL` y revisa `build/distributions` dentro del repositorio. Si falla una descarga, comprueba la conexión y repite el comando. |
-| WebStorm indica que el plugin es incompatible. | Comprueba que la compilación en **About** esté entre **WS-262.7307.346** y **WS-263.7307.348**. Selecciona `webstorm-search-sidebar-0.1.0.zip` generado con el código actualizado. |
+| WebStorm indica que el plugin es incompatible. | Comprueba que la compilación en **About** esté entre **WS-261.22158.274** y **WS-263.7307.348**. Selecciona `webstorm-search-sidebar-0.1.0.zip` generado con el código actualizado. Si WebStorm sigue mostrando el aviso para la copia anterior, desinstálala en **Settings → Plugins** y vuelve a instalar el ZIP actualizado. |
 | **Project Search** no aparece. | Abre un proyecto, comprueba que el plugin está habilitado y busca el panel en **View → Tool Windows**. |
 | El atajo abre otra acción. | Pulsa primero dentro del editor. En **Settings → Keymap**, busca **Open Project Search Sidebar** y revisa si el mapa activo usa otra combinación o hay una reasignación. |
 | Esperabas ver una coincidencia. | Comprueba que el archivo pertenece al proyecto y que su carpeta no está excluida. El mensaje **Large files skipped** indica que la búsqueda omitió archivos grandes. Si el archivo cambió tras la búsqueda, vuelve a buscar para actualizar los resultados. |

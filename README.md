@@ -6,16 +6,22 @@ Busca texto en los archivos de tu proyecto desde el panel **Project Search**, en
 
 El ZIP admite compilaciones de WebStorm desde **WS-262.7307.346** hasta **WS-263.7307.348** (WebStorm 2026.3.0.1), ambas incluidas. Consulta el número de compilación en **WebStorm → About WebStorm** en macOS o en **Help → About** en Windows y Linux.
 
-Si necesitas instalar WebStorm 2026.2.5.1, descarga el instalador oficial que corresponda a tu equipo:
+### Compatibilidad comprobada
 
-| Sistema | Procesador | Instalador |
-| --- | --- | --- |
-| macOS | Apple Silicon (serie M) | [DMG para Apple Silicon](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1-aarch64.dmg) |
-| macOS | Intel | [DMG para Intel](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1.dmg) |
-| Windows | Intel o AMD de 64 bits | [EXE para x64](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1.exe) |
-| Windows | ARM de 64 bits | [EXE para ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.2.5.1-aarch64.exe) |
+La tabla corresponde a **WebStorm 2026.3.0.1 (WS-263.7307.348)** y al ZIP `webstorm-search-sidebar-0.1.0.zip` evaluado el 1 de diciembre de 2026.
 
-En el Mac, consulta ** → Acerca de este Mac** para identificar el procesador, abre el DMG y arrastra WebStorm a **Aplicaciones**. En Windows, consulta **Configuración → Sistema → Acerca de → Tipo de sistema**, ejecuta el EXE y sigue el asistente. Abre WebStorm y confirma la compilación en **About**.
+SHA-256 del ZIP evaluado: `8f0b9c5289edbc89f6118945c6706b3b30af3a45dce55c525ab79ef3dd16d5e6`.
+
+| Sistema | Arquitectura | Instalador oficial | Resultado |
+| --- | --- | --- | --- |
+| macOS | x64 (Intel) | [DMG x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.dmg) | Pendiente por falta de un entorno macOS x64. |
+| macOS | ARM64 (Apple Silicon) | [DMG ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.dmg) | Pendiente por falta de un entorno macOS ARM64. |
+| Windows | x64 | [EXE x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.exe) | Pendiente por falta de un entorno Windows x64. |
+| Windows | ARM64 | [EXE ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.exe) | Pendiente por falta de un entorno Windows ARM64. |
+| Linux | x64 | [tar.gz x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.tar.gz) | Verificado en Ubuntu 26.04.1 LTS con X11 y Java 25.0.4.1 incluido en WebStorm. [Pruebas](#pruebas-de-webstorm-2026301-en-linux-x64). |
+| Linux | ARM64 | [tar.gz ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.tar.gz) | Pendiente por falta de un entorno Linux ARM64. |
+
+En macOS, consulta ** → Acerca de este Mac** para identificar el procesador. En Windows, consulta **Configuración → Sistema → Acerca de → Tipo de sistema**. [Guía de instalación de WebStorm para los tres sistemas](https://www.jetbrains.com/help/webstorm/installation-guide.html).
 
 Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 
@@ -25,6 +31,7 @@ Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar
    - En **macOS**, descarga el `.pkg` de [Temurin JDK 25](https://adoptium.net/temurin/releases/?version=25) para `aarch64` (Apple Silicon) o `x64` (Intel).
    - En **Windows x64**, descarga el `.msi` de [Temurin JDK 25](https://adoptium.net/temurin/releases/?version=25). Abre el instalador y activa **Set JAVA_HOME variable**.
    - En **Windows ARM64**, descarga el `.msi` para **Windows AArch64 / ARM64** de la sección **OpenJDK 25** de [Microsoft Build of OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-25).
+   - En **Linux**, descarga el JDK 25 de [Temurin](https://adoptium.net/temurin/releases/?version=25) para `x64` o `aarch64`.
 2. Obtén el código fuente desde la [página del repositorio](https://github.com/AlexP953/search-plugin-webstorm). En GitHub puedes elegir **Code → Download ZIP** y extraerlo. Si ya tienes Git, también puedes ejecutar `git clone https://github.com/AlexP953/search-plugin-webstorm.git`.
 3. Localiza la carpeta que contiene `build.gradle.kts`, `gradlew` y `gradlew.bat`. Los comandos de ejemplo usan la ruta de una copia clonada en **Descargas**. Si usaste **Download ZIP**, la carpeta extraída suele llamarse `search-plugin-webstorm-main`. Sustituye la ruta del ejemplo por la de tu carpeta.
 
@@ -85,11 +92,21 @@ Cuando veas `BUILD SUCCESSFUL`, abre la carpeta de salida en el Explorador:
 Invoke-Item .\build\distributions
 ```
 
-En ambos sistemas, el paquete que debes instalar es **`build/distributions/webstorm-search-sidebar-0.1.0.zip`**. Conserva ese ZIP comprimido para seleccionarlo en WebStorm.
+### Linux
+
+Abre una terminal en la carpeta del repositorio. Usa la ruta del JDK 25 instalado como valor de `JAVA_HOME`.
+
+```sh
+export JAVA_HOME=/ruta/al/jdk-25
+"$JAVA_HOME/bin/javac" -version
+./gradlew clean check buildPlugin verifyPluginStructure
+```
+
+Cuando veas `BUILD SUCCESSFUL`, encontrarás **`webstorm-search-sidebar-0.1.0.zip`** en **`build/distributions`**. Conserva el ZIP comprimido para seleccionarlo en WebStorm. La ruta de salida es la misma en macOS, Windows y Linux.
 
 ## Instalar el plugin
 
-1. Abre WebStorm. En **macOS**, entra en **WebStorm → Settings…**. En **Windows**, entra en **File → Settings…**.
+1. Abre WebStorm. En **macOS**, entra en **WebStorm → Settings…**. En **Windows** y **Linux**, entra en **File → Settings…**.
 2. Selecciona **Plugins** y pulsa el engranaje de esa pantalla.
 3. Elige **Install Plugin from Disk…** y selecciona `webstorm-search-sidebar-0.1.0.zip`. Si generaste el paquete, búscalo en la carpeta `build/distributions` del repositorio.
 4. Confirma con **OK**, aplica los cambios y reinicia WebStorm si te lo pide.
@@ -146,6 +163,15 @@ Si quieres abrir la búsqueda nativa de WebStorm, usa **Edit → Find → Find i
 | Esperabas ver una coincidencia. | Comprueba que el archivo pertenece al proyecto y que su carpeta no está excluida. El mensaje **Large files skipped** indica que la búsqueda omitió archivos grandes. Si el archivo cambió tras la búsqueda, vuelve a buscar para actualizar los resultados. |
 
 ## Pruebas para desarrollo
+
+### Pruebas de WebStorm 2026.3.0.1 en Linux x64
+
+- Plugin Verifier 1.411 devolvió `Compatible` para el ZIP en WS-263.7307.348.
+- WebStorm aceptó el ZIP desde el menú de plugins y lo mostró habilitado tras reiniciar. [Menú de instalación](docs/compatibility/ws-263-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-263-linux-x64-enabled.png).
+- La consulta literal `a.b` encontró tres coincidencias agrupadas en dos archivos, uno abierto y otro cerrado. Seleccionar una coincidencia llevó el editor a la línea tres y otro resultado abrió el archivo cerrado en la línea uno. [Salto a línea](docs/compatibility/ws-263-linux-x64-navigation.png) · [Archivo abierto desde el resultado](docs/compatibility/ws-263-linux-x64-closed-file.png).
+- Con `a.b` seleccionado en el editor, **Ctrl + Mayús + F** abrió el panel y devolvió las tres coincidencias sin pulsar Intro. [Búsqueda desde la selección](docs/compatibility/ws-263-linux-x64-shortcut.png).
+
+### Ejecutar las pruebas
 
 Para probar cambios en un perfil de desarrollo de WebStorm, ejecuta `./gradlew runIde` en macOS o `.\gradlew.bat runIde` en PowerShell.
 

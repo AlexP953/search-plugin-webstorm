@@ -4,7 +4,7 @@ Busca texto en los archivos de tu proyecto desde el panel **Project Search**, en
 
 ## Antes de empezar
 
-El plugin admite la instalación en compilaciones de WebStorm desde **WS-262.7307.346** hasta **WS-262.12573.63** (WebStorm 2026.2.5.1), ambas incluidas. Consulta el número de compilación en **WebStorm → About WebStorm** en macOS o en **Help → About** en Windows.
+El ZIP admite compilaciones de WebStorm desde **WS-262.7307.346** hasta **WS-263.7307.348** (WebStorm 2026.3.0.1), ambas incluidas. Consulta el número de compilación en **WebStorm → About WebStorm** en macOS o en **Help → About** en Windows y Linux.
 
 Si necesitas instalar WebStorm 2026.2.5.1, descarga el instalador oficial que corresponda a tu equipo:
 
@@ -140,7 +140,7 @@ Si quieres abrir la búsqueda nativa de WebStorm, usa **Edit → Find → Find i
 | Gradle indica que `JAVA_HOME` no está configurado o que la ruta es incorrecta. | Configura la ruta de la carpeta del JDK 25 y comprueba `javac -version` con el comando de tu sistema. |
 | La terminal no encuentra `gradlew` o `gradlew.bat`. | Abre la carpeta extraída o clonada que contiene `build.gradle.kts`. En macOS, si ves `Permission denied`, ejecuta `chmod +x gradlew` y repite la compilación. |
 | No encuentras el ZIP. | Confirma que Gradle termina con `BUILD SUCCESSFUL` y revisa `build/distributions` dentro del repositorio. Si falla una descarga, comprueba la conexión y repite el comando. |
-| WebStorm indica que el plugin es incompatible. | Comprueba que la compilación en **About** esté entre **WS-262.7307.346** y **WS-262.12573.63**. Selecciona el ZIP generado con el código actualizado. |
+| WebStorm indica que el plugin es incompatible. | Comprueba que la compilación en **About** esté entre **WS-262.7307.346** y **WS-263.7307.348**. Selecciona `webstorm-search-sidebar-0.1.0.zip` generado con el código actualizado. |
 | **Project Search** no aparece. | Abre un proyecto, comprueba que el plugin está habilitado y busca el panel en **View → Tool Windows**. |
 | El atajo abre otra acción. | Pulsa primero dentro del editor. En **Settings → Keymap**, busca **Open Project Search Sidebar** y revisa si el mapa activo usa otra combinación o hay una reasignación. |
 | Esperabas ver una coincidencia. | Comprueba que el archivo pertenece al proyecto y que su carpeta no está excluida. El mensaje **Large files skipped** indica que la búsqueda omitió archivos grandes. Si el archivo cambió tras la búsqueda, vuelve a buscar para actualizar los resultados. |

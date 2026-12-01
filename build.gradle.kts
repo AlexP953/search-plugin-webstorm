@@ -34,7 +34,13 @@ intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild = "262.7307.346"
-            untilBuild = "262.12573.63"
+            untilBuild = "263.7307.348"
         }
     }
+}
+
+tasks.test {
+    val pluginZip = tasks.buildPlugin.flatMap { it.archiveFile }
+    inputs.file(pluginZip)
+    systemProperty("projectSearch.pluginZip", pluginZip.get().asFile.absolutePath)
 }

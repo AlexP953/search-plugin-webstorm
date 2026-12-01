@@ -27,7 +27,9 @@ El mismo ZIP también superó la instalación desde disco, el reinicio, la búsq
 
 En **WebStorm 2026.3 (WS-263.7307.202)**, el mismo ZIP obtuvo `Compatible` con Plugin Verifier 1.411. También superó la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.4.1 incluido. [Menú de instalación](docs/compatibility/ws-263-202-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-263-202-linux-x64-enabled.png) · [Salto a línea](docs/compatibility/ws-263-202-linux-x64-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ws-263-202-linux-x64-shortcut.png).
 
-La compilación **WS-262.7307.346** sigue dentro del rango del ZIP. Su prueba funcional está pendiente porque no se encontró esa distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
+**WebStorm 2026.2 (WS-262.8665.259)** es la compilación estable más cercana disponible al límite inferior original. En Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.3 incluido, el ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo. [ZIP seleccionado](docs/compatibility/ref262-zip.png) · [Plugin habilitado](docs/compatibility/ref262-enabled.png) · [Salto a línea](docs/compatibility/ref262-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ref262-shortcut.png).
+
+La compilación **WS-262.7307.346** sigue dentro del rango del ZIP. Su verificación binaria y funcional queda pendiente porque no se encontró esa distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
 
 ### Otras versiones estables pendientes
 
@@ -41,7 +43,6 @@ Las siguientes compilaciones están dentro del rango que admite el ZIP. Se compr
 | 2026.2.2 | WS-262.10315.144 | 25.0.4 |
 | 2026.2.1 | WS-262.9437.145 | 25.0.3 |
 | 2026.2.0.1 | WS-262.8665.341 | 25.0.3 |
-| 2026.2 | WS-262.8665.259 | 25.0.3 |
 
 Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 

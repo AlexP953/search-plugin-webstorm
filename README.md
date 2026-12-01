@@ -35,13 +35,13 @@ El mismo ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinic
 | 2026.2.5.1 | WS-262.12573.63 | 25.0.4.1 | [Instalación](docs/compatibility/ws-262-linux-x64-menu.png) · [Habilitado](docs/compatibility/ws-262-linux-x64-enabled.png) · [Navegación](docs/compatibility/ws-262-linux-x64-navigation.png) · [Atajo](docs/compatibility/ws-262-linux-x64-shortcut.png) |
 | 2026.3 | WS-263.7307.202 | 25.0.4.1 | [Instalación](docs/compatibility/ws-263-202-linux-x64-menu.png) · [Habilitado](docs/compatibility/ws-263-202-linux-x64-enabled.png) · [Navegación](docs/compatibility/ws-263-202-linux-x64-navigation.png) · [Atajo](docs/compatibility/ws-263-202-linux-x64-shortcut.png) |
 
-**WS-262.8665.259** fue la referencia estable más cercana disponible para la regresión de la rama 262. **WS-262.7307.346** sigue admitida. Su verificación binaria y funcional queda pendiente porque no se encontró la distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
+Para la regresión del extremo inferior de R2 y O3, el viajero aprobó en el registro de la tarea sustituir la prueba en **WS-262.7307.346** por la misma verificación en **WS-262.8665.259**, la estable más cercana disponible. Esa referencia y **WS-262.12573.63** pasaron Plugin Verifier y el flujo de instalación y uso. **WS-262.7307.346** sigue admitida por el descriptor y su prueba directa queda pendiente porque su distribución exacta no estaba disponible en los entornos consultados ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
 
 ### Otras compilaciones con verificación binaria
 
 Plugin Verifier 1.411 devolvió `Compatible` en las 18 distribuciones estables de Linux x64 de las ramas 261 a 263 incluidas en el catálogo al 1 de diciembre de 2026. [Resultados de Plugin Verifier](docs/compatibility/plugin-verifier-linux-x64.txt) · [Catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS&type=release).
 
-La instalación y el uso de las siguientes compilaciones quedan pendientes. El Java indicado procede de `jbr/release` de cada distribución de Linux x64. Los ZIP oficiales de Windows x64 de las ramas 261 y 262 también incluyen Java 25.
+La prueba gráfica priorizó la versión solicitada, las compilaciones de regresión y los extremos estables de 2026.1. Por esa prioridad, las doce compilaciones siguientes se evaluaron con Plugin Verifier y quedan pendientes de pruebas de instalación y uso. El Java indicado procede de `jbr/release` de cada distribución de Linux x64. Los ZIP oficiales de Windows x64 de las ramas 261 y 262 también incluyen Java 25.
 
 | WebStorm | Compilación | Java incluido en Linux x64 |
 | --- | --- | --- |
@@ -147,7 +147,9 @@ Cuando veas `BUILD SUCCESSFUL`, encontrarás **`webstorm-search-sidebar-0.1.0.zi
 4. Confirma con **OK**, aplica los cambios y reinicia WebStorm si te lo pide.
 5. Comprueba que **Project Search Sidebar** aparece habilitado en **Settings → Plugins → Installed**.
 
-Si tienes varios archivos con ese nombre, compara el SHA-256 con el de **Compatibilidad comprobada**. Desde la carpeta donde está el ZIP, usa el comando de tu sistema.
+Si generaste el paquete, selecciona el ZIP de `build/distributions` que dejó la compilación del código actualizado al mostrar `BUILD SUCCESSFUL`. Su SHA-256 puede variar porque el manifiesto incorpora el sistema y el JDK usados para generarlo.
+
+Para identificar el ZIP evaluado en **Compatibilidad comprobada**, compara su SHA-256 con el publicado en esa sección. Desde la carpeta donde está el ZIP, usa el comando de tu sistema.
 
 | Sistema | Comando |
 | --- | --- |

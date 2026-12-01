@@ -33,7 +33,7 @@ intellijPlatform {
 
     pluginConfiguration {
         ideaVersion {
-            sinceBuild = "262.7307.346"
+            sinceBuild = "261.22158.274"
             untilBuild = "263.7307.348"
         }
     }

@@ -21,6 +21,8 @@ public final class PluginCompatibilityTest extends TestCase {
         assertNotNull("Missing or invalid since-build", since);
         assertNotNull("Missing or invalid until-build", until);
 
+        assertEquals("The range must start at the first supported WebStorm 2026.1 build",
+                0, since.compareTo(BuildNumber.fromString("WS-261.22158.274")));
         assertTrue("The original lower bound must stay supported",
                 since.compareTo(BuildNumber.fromString("WS-262.7307.346")) <= 0);
         assertTrue("The original upper bound must stay supported",

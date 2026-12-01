@@ -23,6 +23,10 @@ SHA-256 del ZIP evaluado: `8f0b9c5289edbc89f6118945c6706b3b30af3a45dce55c525ab79
 
 En macOS, consulta ** → Acerca de este Mac** para identificar el procesador. En Windows, consulta **Configuración → Sistema → Acerca de → Tipo de sistema**. [Guía de instalación de WebStorm para los tres sistemas](https://www.jetbrains.com/help/webstorm/installation-guide.html).
 
+El mismo ZIP también superó la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en **WebStorm 2026.2.5.1 (WS-262.12573.63)**. La prueba usó Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.4.1 incluido. Plugin Verifier 1.411 devolvió `Compatible`. [Menú de instalación](docs/compatibility/ws-262-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-262-linux-x64-enabled.png) · [Salto a línea](docs/compatibility/ws-262-linux-x64-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ws-262-linux-x64-shortcut.png).
+
+La compilación **WS-262.7307.346** sigue dentro del rango del ZIP. Su prueba funcional está pendiente porque no se encontró esa distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
+
 Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 
 ## Generar el ZIP

@@ -21,16 +21,11 @@ public final class PluginCompatibilityTest extends TestCase {
         assertNotNull("Missing or invalid since-build", since);
         assertNotNull("Missing or invalid until-build", until);
 
+        // These bounds include the entire original range (262.7307.346 to 262.12573.63) and exclude branch 264.
         assertEquals("The range must start at the first supported WebStorm 2026.1 build",
                 0, since.compareTo(BuildNumber.fromString("WS-261.22158.274")));
-        assertTrue("The original lower bound must stay supported",
-                since.compareTo(BuildNumber.fromString("WS-262.7307.346")) <= 0);
-        assertTrue("The original upper bound must stay supported",
-                until.compareTo(BuildNumber.fromString("WS-262.12573.63")) >= 0);
         assertEquals("The range must end at the requested build",
                 0, until.compareTo(BuildNumber.fromString("WS-263.7307.348")));
-        assertTrue("Branch 264 must stay outside the supported range",
-                until.compareTo(BuildNumber.fromString("WS-264.0")) < 0);
     }
 
     private static Element readPackagedDescriptor() throws Exception {

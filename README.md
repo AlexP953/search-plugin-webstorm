@@ -23,35 +23,40 @@ SHA-256 del ZIP evaluado: `c4339562632f4f5d0565eccc2006f13314149005e6e97d7e4be9f
 
 En macOS, consulta ** → Acerca de este Mac** para identificar el procesador. En Windows, consulta **Configuración → Sistema → Acerca de → Tipo de sistema**. [Guía de instalación de WebStorm para los tres sistemas](https://www.jetbrains.com/help/webstorm/installation-guide.html).
 
-El mismo ZIP también superó la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en **WebStorm 2026.2.5.1 (WS-262.12573.63)**. La prueba usó Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.4.1 incluido. Plugin Verifier 1.411 devolvió `Compatible`. [Menú de instalación](docs/compatibility/ws-262-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-262-linux-x64-enabled.png) · [Salto a línea](docs/compatibility/ws-262-linux-x64-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ws-262-linux-x64-shortcut.png).
+### Otras compilaciones probadas en Linux x64
 
-En **WebStorm 2026.3 (WS-263.7307.202)**, el mismo ZIP obtuvo `Compatible` con Plugin Verifier 1.411. También superó la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.4.1 incluido. [Menú de instalación](docs/compatibility/ws-263-202-linux-x64-menu.png) · [Plugin habilitado](docs/compatibility/ws-263-202-linux-x64-enabled.png) · [Salto a línea](docs/compatibility/ws-263-202-linux-x64-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ws-263-202-linux-x64-shortcut.png).
+El mismo ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinicio, la búsqueda literal agrupada, el salto a línea y la búsqueda inmediata desde una selección en Ubuntu 26.04.1 LTS con X11.
 
-**WebStorm 2026.2 (WS-262.8665.259)** es la compilación estable más cercana disponible al límite inferior original. En Ubuntu 26.04.1 LTS x64 con X11 y el Java 25.0.3 incluido, el ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo. [ZIP seleccionado](docs/compatibility/ref262-zip.png) · [Plugin habilitado](docs/compatibility/ref262-enabled.png) · [Salto a línea](docs/compatibility/ref262-navigation.png) · [Búsqueda desde la selección](docs/compatibility/ref262-shortcut.png).
-
-La compilación **WS-262.7307.346** sigue dentro del rango del ZIP. Su verificación binaria y funcional queda pendiente porque no se encontró esa distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
-
-En la rama 261, el ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinicio, la búsqueda literal agrupada, la navegación y el atajo en Ubuntu 26.04.1 LTS x64 con X11 en estas compilaciones:
-
-| WebStorm | Compilación | Java incluido | Pruebas |
+| WebStorm | Compilación | Java incluido | Evidencia |
 | --- | --- | --- | --- |
-| 2026.1 | WS-261.22158.274 | 25.0.2 | [ZIP seleccionado](docs/compatibility/first261-zip.png) · [Plugin habilitado](docs/compatibility/first261-enabled.png) · [Salto a línea](docs/compatibility/first261-navigation.png) · [Búsqueda desde la selección](docs/compatibility/first261-shortcut.png) |
-| 2026.1.5.2 | WS-261.27258.174 | 25.0.4.1 | [ZIP seleccionado](docs/compatibility/latest261-zip.png) · [Plugin habilitado](docs/compatibility/latest261-enabled.png) · [Salto a línea](docs/compatibility/latest261-navigation.png) · [Búsqueda desde la selección](docs/compatibility/latest261-shortcut.png) |
+| 2026.1 | WS-261.22158.274 | 25.0.2 | [Instalación](docs/compatibility/first261-zip.png) · [Habilitado](docs/compatibility/first261-enabled.png) · [Navegación](docs/compatibility/first261-navigation.png) · [Atajo](docs/compatibility/first261-shortcut.png) |
+| 2026.1.5.2 | WS-261.27258.174 | 25.0.4.1 | [Instalación](docs/compatibility/latest261-zip.png) · [Habilitado](docs/compatibility/latest261-enabled.png) · [Navegación](docs/compatibility/latest261-navigation.png) · [Atajo](docs/compatibility/latest261-shortcut.png) |
+| 2026.2 | WS-262.8665.259 | 25.0.3 | [Instalación](docs/compatibility/ref262-zip.png) · [Habilitado](docs/compatibility/ref262-enabled.png) · [Navegación](docs/compatibility/ref262-navigation.png) · [Atajo](docs/compatibility/ref262-shortcut.png) |
+| 2026.2.5.1 | WS-262.12573.63 | 25.0.4.1 | [Instalación](docs/compatibility/ws-262-linux-x64-menu.png) · [Habilitado](docs/compatibility/ws-262-linux-x64-enabled.png) · [Navegación](docs/compatibility/ws-262-linux-x64-navigation.png) · [Atajo](docs/compatibility/ws-262-linux-x64-shortcut.png) |
+| 2026.3 | WS-263.7307.202 | 25.0.4.1 | [Instalación](docs/compatibility/ws-263-202-linux-x64-menu.png) · [Habilitado](docs/compatibility/ws-263-202-linux-x64-enabled.png) · [Navegación](docs/compatibility/ws-263-202-linux-x64-navigation.png) · [Atajo](docs/compatibility/ws-263-202-linux-x64-shortcut.png) |
 
-Las seis compilaciones estables intermedias de la rama 261 también pasaron Plugin Verifier en Linux x64. Sus distribuciones incluyen Java 25. La instalación y el uso en esas seis compilaciones quedan pendientes.
+**WS-262.8665.259** fue la referencia estable más cercana disponible para la regresión de la rama 262. **WS-262.7307.346** sigue admitida. Su verificación binaria y funcional queda pendiente porque no se encontró la distribución exacta en los entornos disponibles ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
 
-### Otras versiones estables pendientes
+### Otras compilaciones con verificación binaria
 
-Las siguientes compilaciones están dentro del rango que admite el ZIP. Se comprobó el Java incluido en sus ZIP oficiales de Windows x64. La validación con Plugin Verifier y la instalación y uso del plugin quedan pendientes. [Catálogo de versiones de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS&type=release).
+Plugin Verifier 1.411 devolvió `Compatible` en las 18 distribuciones estables de Linux x64 de las ramas 261 a 263 incluidas en el catálogo al 1 de diciembre de 2026. [Resultados de Plugin Verifier](docs/compatibility/plugin-verifier-linux-x64.txt) · [Catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS&type=release).
 
-| WebStorm | Compilación | Java incluido en Windows x64 |
+La instalación y el uso de las siguientes compilaciones quedan pendientes. El Java indicado procede de `jbr/release` de cada distribución de Linux x64. Los ZIP oficiales de Windows x64 de las ramas 261 y 262 también incluyen Java 25.
+
+| WebStorm | Compilación | Java incluido en Linux x64 |
 | --- | --- | --- |
-| 2026.2.5 | WS-262.12573.27 | 25.0.4.1 |
-| 2026.2.4 | WS-262.11879.105 | 25.0.4.1 |
-| 2026.2.3 | WS-262.10968.77 | 25.0.4 |
-| 2026.2.2 | WS-262.10315.144 | 25.0.4 |
-| 2026.2.1 | WS-262.9437.145 | 25.0.3 |
+| 2026.1.1 | WS-261.23567.141 | 25.0.2 |
+| 2026.1.2 | WS-261.24374.125 | 25.0.2 |
+| 2026.1.3 | WS-261.25134.101 | 25.0.3 |
+| 2026.1.4 | WS-261.26222.58 | 25.0.3 |
+| 2026.1.5 | WS-261.27258.45 | 25.0.4 |
+| 2026.1.5.1 | WS-261.27258.138 | 25.0.4.1 |
 | 2026.2.0.1 | WS-262.8665.341 | 25.0.3 |
+| 2026.2.1 | WS-262.9437.145 | 25.0.3 |
+| 2026.2.2 | WS-262.10315.144 | 25.0.4 |
+| 2026.2.3 | WS-262.10968.77 | 25.0.4 |
+| 2026.2.4 | WS-262.11879.105 | 25.0.4.1 |
+| 2026.2.5 | WS-262.12573.27 | 25.0.4.1 |
 
 Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 
@@ -141,6 +146,14 @@ Cuando veas `BUILD SUCCESSFUL`, encontrarás **`webstorm-search-sidebar-0.1.0.zi
 3. Elige **Install Plugin from Disk…** y selecciona `webstorm-search-sidebar-0.1.0.zip`. Si generaste el paquete, búscalo en la carpeta `build/distributions` del repositorio.
 4. Confirma con **OK**, aplica los cambios y reinicia WebStorm si te lo pide.
 5. Comprueba que **Project Search Sidebar** aparece habilitado en **Settings → Plugins → Installed**.
+
+Si tienes varios archivos con ese nombre, compara el SHA-256 con el de **Compatibilidad comprobada**. Desde la carpeta donde está el ZIP, usa el comando de tu sistema.
+
+| Sistema | Comando |
+| --- | --- |
+| macOS | `shasum -a 256 webstorm-search-sidebar-0.1.0.zip` |
+| Linux | `sha256sum webstorm-search-sidebar-0.1.0.zip` |
+| Windows (PowerShell) | `Get-FileHash -Algorithm SHA256 .\webstorm-search-sidebar-0.1.0.zip` |
 
 [Instrucciones de JetBrains para instalar plugins desde disco](https://www.jetbrains.com/help/webstorm/managing-plugins.html#install_plugin_from_disk).
 

@@ -14,8 +14,8 @@ SHA-256 del ZIP evaluado: `c4339562632f4f5d0565eccc2006f13314149005e6e97d7e4be9f
 
 | Sistema | Arquitectura | Instalador oficial | Resultado |
 | --- | --- | --- | --- |
-| macOS | x64 (Intel) | [DMG x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.dmg) | Pendiente por falta de un entorno macOS x64. |
-| macOS | ARM64 (Apple Silicon) | [DMG ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.dmg) | Pendiente por falta de un entorno macOS ARM64. |
+| macOS | x64 (Intel) | [DMG x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.dmg) | Prueba omitida a petición del solicitante. |
+| macOS | ARM64 (Apple Silicon) | [DMG ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.dmg) | Prueba omitida a petición del solicitante. |
 | Windows | x64 | [EXE x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.exe) | Pendiente por falta de un entorno Windows x64. |
 | Windows | ARM64 | [EXE ARM64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.exe) | Pendiente por falta de un entorno Windows ARM64. |
 | Linux | x64 | [tar.gz x64](https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.tar.gz) | Verificado en Ubuntu 26.04.1 LTS con X11 y Java 25.0.4.1 incluido en WebStorm. [Pruebas](#pruebas-de-webstorm-2026301-en-linux-x64). |
@@ -37,11 +37,13 @@ El mismo ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinic
 
 Para la regresión del extremo inferior de R2 y O3, el viajero aprobó en el registro de la tarea sustituir la prueba en **WS-262.7307.346** por la misma verificación en **WS-262.8665.259**, la estable más cercana disponible. Esa referencia y **WS-262.12573.63** pasaron Plugin Verifier y el flujo de instalación y uso. **WS-262.7307.346** sigue admitida por el descriptor y su prueba directa queda pendiente porque su distribución exacta no estaba disponible en los entornos consultados ni en el [catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS).
 
-### Otras compilaciones con verificación binaria
+### Compilaciones con verificación binaria y pruebas de uso pendientes
 
 Plugin Verifier 1.411 devolvió `Compatible` en las 18 distribuciones estables de Linux x64 de las ramas 261 a 263 incluidas en el catálogo al 1 de diciembre de 2026. [Resultados de Plugin Verifier](docs/compatibility/plugin-verifier-linux-x64.txt) · [Catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS&type=release).
 
-La prueba gráfica priorizó la versión solicitada, las compilaciones de regresión y los extremos estables de 2026.1. Por esa prioridad, las doce compilaciones siguientes se evaluaron con Plugin Verifier y quedan pendientes de pruebas de instalación y uso. El Java indicado procede de `jbr/release` de cada distribución de Linux x64. Los ZIP oficiales de Windows x64 de las ramas 261 y 262 también incluyen Java 25.
+De esas 18 compilaciones, seis tienen evidencia de instalación y uso. Las doce siguientes tienen verificación binaria. Durante la ampliación de las pruebas gráficas, el selector de archivos de WebStorm se comportó de forma distinta según la versión y hubo que adaptar la automatización. La ejecución se interrumpió antes de registrar resultados completos de instalación y uso para estas doce compilaciones.
+
+El Java indicado procede de `jbr/release` de cada distribución de Linux x64. Los ZIP oficiales de Windows x64 de las ramas 261 y 262 también incluyen Java 25.
 
 | WebStorm | Compilación | Java incluido en Linux x64 |
 | --- | --- | --- |

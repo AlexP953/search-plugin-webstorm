@@ -30,6 +30,7 @@ El mismo ZIP pasó Plugin Verifier 1.411, la instalación desde disco, el reinic
 | WebStorm | Compilación | Java incluido | Evidencia |
 | --- | --- | --- | --- |
 | 2026.1 | WS-261.22158.274 | 25.0.2 | [Instalación](docs/compatibility/first261-zip.png) · [Habilitado](docs/compatibility/first261-enabled.png) · [Navegación](docs/compatibility/first261-navigation.png) · [Atajo](docs/compatibility/first261-shortcut.png) |
+| 2026.1.1 | WS-261.23567.141 | 25.0.2 | Build 2116 registró `PASS` tras instalar desde disco, reiniciar, buscar desde la selección y abrir las líneas 3 y 1 (salida `item_76` y `item_79`). |
 | 2026.1.5.2 | WS-261.27258.174 | 25.0.4.1 | [Instalación](docs/compatibility/latest261-zip.png) · [Habilitado](docs/compatibility/latest261-enabled.png) · [Navegación](docs/compatibility/latest261-navigation.png) · [Atajo](docs/compatibility/latest261-shortcut.png) |
 | 2026.2 | WS-262.8665.259 | 25.0.3 | [Instalación](docs/compatibility/ref262-zip.png) · [Habilitado](docs/compatibility/ref262-enabled.png) · [Navegación](docs/compatibility/ref262-navigation.png) · [Atajo](docs/compatibility/ref262-shortcut.png) |
 | 2026.2.5.1 | WS-262.12573.63 | 25.0.4.1 | [Instalación](docs/compatibility/ws-262-linux-x64-menu.png) · [Habilitado](docs/compatibility/ws-262-linux-x64-enabled.png) · [Navegación](docs/compatibility/ws-262-linux-x64-navigation.png) · [Atajo](docs/compatibility/ws-262-linux-x64-shortcut.png) |
@@ -41,24 +42,23 @@ Para la regresión del extremo inferior de R2 y O3, el viajero aprobó en el reg
 
 Plugin Verifier 1.411 devolvió `Compatible` en las 18 distribuciones estables de Linux x64 de las ramas 261 a 263 incluidas en el catálogo al 1 de diciembre de 2026. [Resultados de Plugin Verifier](docs/compatibility/plugin-verifier-linux-x64.txt) · [Catálogo de JetBrains](https://data.services.jetbrains.com/products/releases?code=WS&type=release).
 
-De esas 18 compilaciones, seis tienen evidencia de instalación y uso. Las doce siguientes tienen verificación binaria. Durante la ampliación de las pruebas gráficas, el selector de archivos de WebStorm se comportó de forma distinta según la versión y hubo que adaptar la automatización. La ejecución se interrumpió antes de registrar resultados completos de instalación y uso para estas doce compilaciones.
+De esas 18 compilaciones, siete tienen evidencia completa de instalación y uso. Build 2116 registró intentos de instalación gráfica incompletos en WebStorm 2026.1.2 y 2026.1.3. El selector de archivos varió entre versiones y hubo que adaptar la automatización. El registro menciona que un reintento en 2026.1.3 pasó tras ese ajuste. La ejecución se interrumpió antes de conservar el resultado detallado del reintento y de evaluar las nueve compilaciones restantes del lote.
 
 El Java indicado procede de `jbr/release` de cada distribución de Linux x64. Los ZIP oficiales de Windows x64 de las ramas 261 y 262 también incluyen Java 25.
 
-| WebStorm | Compilación | Java incluido en Linux x64 |
-| --- | --- | --- |
-| 2026.1.1 | WS-261.23567.141 | 25.0.2 |
-| 2026.1.2 | WS-261.24374.125 | 25.0.2 |
-| 2026.1.3 | WS-261.25134.101 | 25.0.3 |
-| 2026.1.4 | WS-261.26222.58 | 25.0.3 |
-| 2026.1.5 | WS-261.27258.45 | 25.0.4 |
-| 2026.1.5.1 | WS-261.27258.138 | 25.0.4.1 |
-| 2026.2.0.1 | WS-262.8665.341 | 25.0.3 |
-| 2026.2.1 | WS-262.9437.145 | 25.0.3 |
-| 2026.2.2 | WS-262.10315.144 | 25.0.4 |
-| 2026.2.3 | WS-262.10968.77 | 25.0.4 |
-| 2026.2.4 | WS-262.11879.105 | 25.0.4.1 |
-| 2026.2.5 | WS-262.12573.27 | 25.0.4.1 |
+| WebStorm | Compilación | Java incluido en Linux x64 | Prueba de instalación y uso |
+| --- | --- | --- | --- |
+| 2026.1.2 | WS-261.24374.125 | 25.0.2 | Instalación gráfica incompleta. |
+| 2026.1.3 | WS-261.25134.101 | 25.0.3 | Instalación gráfica incompleta en los intentos registrados. Reintento sin resultado detallado. |
+| 2026.1.4 | WS-261.26222.58 | 25.0.3 | Pendiente por interrupción. |
+| 2026.1.5 | WS-261.27258.45 | 25.0.4 | Pendiente por interrupción. |
+| 2026.1.5.1 | WS-261.27258.138 | 25.0.4.1 | Pendiente por interrupción. |
+| 2026.2.0.1 | WS-262.8665.341 | 25.0.3 | Pendiente por interrupción. |
+| 2026.2.1 | WS-262.9437.145 | 25.0.3 | Pendiente por interrupción. |
+| 2026.2.2 | WS-262.10315.144 | 25.0.4 | Pendiente por interrupción. |
+| 2026.2.3 | WS-262.10968.77 | 25.0.4 | Pendiente por interrupción. |
+| 2026.2.4 | WS-262.11879.105 | 25.0.4.1 | Pendiente por interrupción. |
+| 2026.2.5 | WS-262.12573.27 | 25.0.4.1 | Pendiente por interrupción. |
 
 Si ya tienes el ZIP del plugin, ve directamente a [Instalar el plugin](#instalar-el-plugin). El JDK 25 y el código fuente solo hacen falta para generar el ZIP.
 
